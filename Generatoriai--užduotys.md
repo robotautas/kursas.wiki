@@ -2,7 +2,7 @@
 kuris kaskartą inicijuotas su funkcija *next* grąžintų sekantį porinį skaičių. 
 Pirmas sk. 2, toliau 4 ir taip be pabaigos.
 
-2. Parašykite generatorų , kuris kas kartą generuotų po vieną Fibonačio sekos 
+2. Parašykite generatorių , kuris kas kartą generuotų po vieną Fibonačio sekos 
 skaičių. (Seka prasideda šiais skaičiais: 0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233. 
 Kiekvienas šios sekos skaičius lygus dviejų prieš jį einančių skaičių sumai, daugiau google:)
 
