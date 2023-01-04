@@ -12,6 +12,6 @@ rašykite toliau. Pabaigus funkciją, praiteruokite sukurtą generatorių su *fo
 skaičiukus iš eilės ir atspausdinus paskutinį, parašytų 'PIN is XXXX(jųsų pin'as)'. Atkreipkite dėmesį, kad kodas gali 
 prasidėti nuliu. Sugalvokite, kaip apeiti šią problemą :).
 
-4. Parašykite generatoriaus funkciją, kuri atidarytų nurodytą failą, ir grąžintų 
+4. Parašykite generatoriaus funkciją, kuri atidarytų nurodytą tekstinį failą, ir grąžintų 
 po vieną eilutę (tiesiog yield'inti reikės ne skaičių o kitą duomenų tipą.). 
 Reikės prisiminti darbą su failais :)
