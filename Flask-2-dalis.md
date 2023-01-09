@@ -212,7 +212,7 @@ pasidarykime šablonus - contact_us.html:
 
 {% block content %}
 
-  <form method="post" action="{{ url_for('contact_success') }}">
+  <form method="post" action="{{ url_for('contact_us') }}">
       {{ form.hidden_tag() }}
       <div class="form-group">
       {{ form.name.label(class="form-control-label") }}
@@ -260,7 +260,7 @@ paspaudus 'Submit' mygtuką, mes niekur nenukreipiami, nes forma nepraėjo valid
 
 {% block content %}
 
-  <form method="post" action="#">
+  <form method="post" action="{{ url_for('contact_us') }}" novalidate>
       {{ form.csrf_token }}
       <div class="form-group">
       {{ form.name.label(class="form-control-label") }}
