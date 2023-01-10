@@ -41,7 +41,7 @@ class Message(db.Model):
     def __repr__(self):
         return f'{self.name} - {self.email}'
 ```
-*class Query* yra aprašyta mūsų duomenų bazės lentelė. Paleidus šį failą, duomenų bazė nesusikurs, reikia inicijuoti šį 
+*class Message* yra aprašyta mūsų duomenų bazės lentelė. Paleidus šį failą, duomenų bazė nesusikurs, reikia inicijuoti šį 
 veiksmą iš išorės (konsolės arba kito .py skripto). Susikurkime dar vieną python failą:
 
 ```python
