@@ -31,6 +31,8 @@ app = Flask(__name__)
 app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///' + os.path.join(basedir, 'data.sqlite')
 app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 
+app.app_context().push() # Leis dirbti su DB modeliais iš konsolės
+
 db = SQLAlchemy(app)
 Migrate(app, db)
 
