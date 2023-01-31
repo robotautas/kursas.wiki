@@ -14,6 +14,7 @@ Naudokite šias API:
 
 * https://freegeoip.app/
 * https://openweathermap.org/api
+(Arba bet kokius kitus užduočiai tinkančius API)
 
 OpenWeather reikės užsiregistruoti ir gauti API-key. Nerašykite API-key tiesiai į kodą, naudokite [aplinkos kintamuosius](https://github.com/robotautas/kursas/wiki/Aplinkos-kintamieji)
 
