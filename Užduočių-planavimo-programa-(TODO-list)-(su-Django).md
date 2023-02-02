@@ -1,5 +1,5 @@
 Padaryti programą su Django, kuri leistų prisijungusiam vartotojui (per frontendą, ne tik per admin puslapį):
-1. Peržiūrėti savo užduotis.
+1. Peržiūrėti savo užduotis (skirtingiems prisijungusiems vartotojams rodomos skirtingos, tik jų užduotys).
 2. Sukurti naują užduotį.
 3. Redaguoti savo užduotis.
 4. Ištrinti savo užduotis.
