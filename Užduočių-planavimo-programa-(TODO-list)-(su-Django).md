@@ -8,4 +8,3 @@ Modelis Uzduotis turi turėti šiuos laukus:
 * Užduoties tekstas.
 * Vartotojas (ryšys su User).
 * Sukūrimo data ir laikas (automatiškai nustatomi).
-* Galima pridėti papildomų norimų laukų, pvz. eiliškumo numeris, terminas, kiti priskirti vartotojai ir pan.
