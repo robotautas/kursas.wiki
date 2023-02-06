@@ -99,7 +99,7 @@ print(r.headers['content-type'])
 Jeigu įdomu, kokie *headers* duomenys ką reiškia, galite pasinagrinėti [čia](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers)
 #.url
 
-Kartais, ypač dirbant su daug adresų, naudinga žinoti su kokiu adresu turime reikąlą:
+Kartais, ypač dirbant su daug adresų, naudinga žinoti su kokiu adresu turime reikalą:
 ```python
 print(r.url)
 # https://www.python.org/
