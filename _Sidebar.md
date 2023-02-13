@@ -77,7 +77,7 @@
 * [Užduotys](https://github.com/robotautas/kursas/wiki/API's-u%C5%BEduotys)
 * [Atsakymai](https://github.com/robotautas/kursas/wiki/API's-atsakymai)
 
-**Beautiful Soup**
+**Web Scraping (Beautiful Soup)**
 
 * [BS](https://github.com/robotautas/kursas/wiki/Beautiful-Soup)
 * [Užduotys](https://github.com/robotautas/kursas/wiki/Beautiful-Soup-U%C5%BEduotys)
