@@ -290,7 +290,7 @@ class UserBookCreateForm(forms.ModelForm):
         widgets = {'reader': forms.HiddenInput(), 'due_back': DateInput()}
 ```
 
-Dėmesio: jei lauke norime nustatyti DateTime lauką, tai yra ir datą ir laiką, DateInput klasėje input_type reikšmę pakeiskite iš 'date' į "datetime-local".
+Dėmesio: jei lauke norite nustatyti DateTime lauką, tai yra ir datą ir laiką, DateInput klasėje input_type reikšmę pakeiskite iš 'date' į "datetime-local".
 
 user_book_form.html faile:
 
