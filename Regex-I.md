@@ -21,7 +21,7 @@ regex'as turi savo sintaksę, kurios pagalba galime apsibrėžti pačias įvairi
 * \w	alphanumeric: [0-9a-zA-Z_] - skaičiai nuo 0 iki 9, didžiosios ir mažosios raidės A-Z, simbolis '_'.
 UTF simboliai nėra alphanumeric.
 * \W	viskas, kas nėra prieš tai išvardintame punkte. 
-* .     bet koks simbolis išskyrus eilutėspabaigos simbolį
+* .     bet koks simbolis išskyrus eilutės pabaigos simbolį
 
 pabandykime tiesiog įvesti \w:
 
