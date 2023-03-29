@@ -16,7 +16,7 @@ Sukurkite programą, kuri, gavusi nuorodą į katalogą,
 praiteruos visus jame esančius failus, išrinks nuotraukas, pakeis dydį pagal jūsų nurodytą aukštį 
 išlaikant proporcijas, ir kiekvienos nuotraukos apatiniame dešiniajame kampe 
 įdės logotipą, tą kurį išsisaugojote pirmoje užduotyje. Naudokite .resize, kadangi nuotrauką galbūt reikės padidinti, 
-nebūtinai tik sumažinti.
+nebūtinai tik sumažinti. Programa pakeistas nuotraukas turi išsaugoti į tame pačiame kataloge sukurtą 'optimized' katalogą.
 
 ### 4
 
