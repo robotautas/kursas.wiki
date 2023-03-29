@@ -22,6 +22,19 @@ print(res)
 ```
 #3
 ```python
+pattern = re.compile(r"^(.+):\s(.+)$", re.MULTILINE)
+res = pattern.findall(text)
+print(res)
+
+for nr, event in enumerate(res, 1):
+    print(f"{nr}.")
+    print("Event:", event[0])
+    print("Date:", event[1])
+    print()
+```
+
+alternatyva:
+```python
 pattern = re.compile(r'''
                         (^.+)                         # group 1
                         :\s
