@@ -28,4 +28,4 @@ reikšmėms būti mažesnėmis už nulį ir didesnėmis už 255!
 ### 5
 
 Parašykite programą, kuriai padavus nuotrauką, ir nurodžius pikselio 
-R G B reikšmes, visi pikseliai, kurių nors viena reikšmė viršija jūsų nurodytą ribą, būtų pakeisti juodais, o likusieji baltais.
+R G B reikšmes, visi pikseliai, kurių nors viena reikšmė viršija jūsų nurodytą ribą, būtų pakeisti baltais, o likusieji juodais.
