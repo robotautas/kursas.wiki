@@ -74,6 +74,8 @@ def optimize_images(folder, height):
 ### 4
 
 ```python
+from PIL import Image
+
 def ribos(sk):
     if sk < 0:
         return 0
@@ -103,6 +105,8 @@ new_img.show()
 ### 5
 
 ```python
+from PIL import Image
+
 def turn_binary(img, r, g, b):
     img = Image.open(img)
     data = img.getdata()
