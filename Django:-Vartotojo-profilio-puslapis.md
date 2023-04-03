@@ -145,7 +145,7 @@ Susikuriame naują vartotoją per registracijos formą ir pasitikrinkite, ar aut
 
 Šį kartą naudosime supaprastintas Crispy formas. Tam reikės įsidiegti tai:
 ```console
-pip install django-crispy-forms
+pip install django-crispy-forms crispy-bootstrap4
 ```
 
 Įdėti į settings.py:
@@ -154,6 +154,7 @@ INSTALLED_APPS = [
     'tinymce',
     'library.apps.LibraryConfig',
     'crispy_forms',
+    'crispy-bootstrap4',
     'django.contrib.admin',
     'django.contrib.auth',
     'django.contrib.contenttypes',
