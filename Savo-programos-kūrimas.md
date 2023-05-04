@@ -24,12 +24,18 @@ Pristatymas vyksta prisijungus savo kompiuterį prie projektoriaus (jei bus pris
 Pristatymo metu dėstytojas, dalyvaujantys CodeAcademy darbuotojai, kolegos studentai gali klausti klausimų apie programą.
 
 ## Vertinimo kriterijai:
-* **Aktualumas**.
-* Išbaigtumas
+* **Aktualumas**. 
+Programa turi būti kažkuo naudinga sau ir/arba kitiems žmonėms. Jei nenaudinga niekam, tada negerai :)
+* **Išbaigtumas**. 
+Viskas, kas programoje numatyta, turi būti įgyvendinta ir veikti be klaidų. Kita vertus, jei dalis funkcionalumo įgyvendimo (pvz. dėl laiko stokos) buvo atidėtas - viskas gerai.
 * Kodo kokybė
+Pristatymo metu prašoma šiek tiek pademonstruoti kodo. Jei ten betvarkė, sudėtinga suprasti kas kur, įvertinimas gali būti sumažintas.
 * Technologijų panaudojimas
+Jei naudojamos papildomos technologijos, jos turėtų būti panaudotos teisingai ir efektyviai. Tai nereiškia, kad jų darbe turi būti panaudota kuo daugiau.
 * Sudėtingumas
+Jei programa per paprasta, įvertinimas gali būti sumažintas. Tai nereiškia, kad reikia dirbtinai sukurti kuo sudėtingesnę programą.
 * UI/UX dizainas (naudojimo patogumas, aiškumas)
+Svetainės dizainas (išvaizda) nevertinamas, nes tai nėra šio kurso akcentas. Tačiau vertinamas programos naudojimo patogumas ir aiškumas. Vartotojas turi nesunkiai suprasti, kaip dirbti programa.
 
 ## Klausimai, kuriuos reikėtų atsakyti pristatant programą:
 * Kodėl pasirinkote kurti būtent šią programą?
