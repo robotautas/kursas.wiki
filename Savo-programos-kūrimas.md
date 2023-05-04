@@ -34,7 +34,7 @@ Pristatymo metu prašoma šiek tiek pademonstruoti kodo. Jei ten betvarkė, sud�
 Jei naudojamos papildomos technologijos, jos turėtų būti panaudotos teisingai ir efektyviai. Tai nereiškia, kad jų programoje turi būti panaudota kuo daugiau.
 * **Sudėtingumas**.
 Jei programa per paprasta, įvertinimas gali būti sumažintas. Tai nereiškia, kad reikia dirbtinai sukurti kuo sudėtingesnę programą.
-* **UI/UX dizainas**. (naudojimo patogumas, aiškumas)
+* **UI/UX dizainas (naudojimo patogumas, aiškumas)**. 
 Svetainės dizainas (išvaizda) nevertinamas, nes tai nėra šio kurso akcentas. Tačiau vertinamas programos naudojimo patogumas ir aiškumas. Vartotojas turi nesunkiai suprasti, kaip dirbti programa.
 
 ## Klausimai, kuriuos reikėtų atsakyti pristatant programą:
