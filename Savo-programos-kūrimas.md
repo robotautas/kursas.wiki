@@ -24,7 +24,7 @@ Pristatymas vyksta prisijungus savo kompiuterį prie projektoriaus (jei bus pris
 Pristatymo metu dėstytojas, dalyvaujantys CodeAcademy darbuotojai, kolegos studentai gali klausti klausimų apie programą.
 
 ## Vertinimo kriterijai:
-* Aktualumas
+* **Aktualumas**.
 * Išbaigtumas
 * Kodo kokybė
 * Technologijų panaudojimas
