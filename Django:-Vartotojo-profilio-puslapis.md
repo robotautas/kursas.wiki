@@ -29,7 +29,7 @@ def profilis(request):
 Galiausiai sukuriame naują profilis.html:
 ```html
 {% extends "base.html" %}
-{% block content %}
+{% block "content" %}
     <div class="content-section">
       <div class="media">
         <img class="rounded-circle account-img" src="{{ user.profilis.nuotrauka.url }}">
