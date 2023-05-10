@@ -40,7 +40,7 @@ Galiausiai sukuriame naują profilis.html:
       </div>
       <!-- FORM HERE -->
     </div>
-{% endblock content %}
+{% endblock %}
 ```
 
 Įdedame į library/admin.py:
