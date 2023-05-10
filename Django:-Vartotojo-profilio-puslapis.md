@@ -154,7 +154,7 @@ INSTALLED_APPS = [
     'tinymce',
     'library.apps.LibraryConfig',
     'crispy_forms',
-    'crispy-bootstrap4',
+    'crispy_bootstrap4',
     'django.contrib.admin',
     'django.contrib.auth',
     'django.contrib.contenttypes',
