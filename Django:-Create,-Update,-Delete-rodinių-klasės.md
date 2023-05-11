@@ -223,7 +223,7 @@ Sukuriame html, faile user_book_delete.html:
 ```html
 {% extends "base.html" %}
 {% load crispy_forms_tags %}
-{% block content %}
+{% block "content" %}
     <div class="content-section">
     <form method="POST">
         {% csrf_token %}
@@ -237,7 +237,7 @@ Sukuriame html, faile user_book_delete.html:
         </div>
     </form>
     </div>
-{% endblock content %}
+{% endblock %}
 ```
 
 Įdedame trynimo nuorodą į failą user_book.html:
