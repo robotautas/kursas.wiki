@@ -225,7 +225,7 @@ Atnaujiname puslapį profilis.html:
 
 {% extends "base.html" %}
 {% load crispy_forms_tags %}
-{% block content %}
+{% block "content" %}
     <div class="content-section">
         {% if messages %}
         {% for message in messages %}
@@ -253,7 +253,7 @@ Atnaujiname puslapį profilis.html:
             </div>
         </form>
     </div>
-{% endblock content %}
+{% endblock %}
 ```
 
 # Automatiškai sumažiname ir atvaizduojame nuotraukas:
@@ -285,7 +285,7 @@ Dabar galime vartotojo nuotraukas atvaizduoti ir puslapiuose, kurie turi ryšį 
 ```html
 {% extends "base.html" %}
 
-{% block content %}
+{% block "content" %}
     <h1>Mano paimtos knygos</h1>
 
     {% if books %}
