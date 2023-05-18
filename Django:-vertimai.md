@@ -17,7 +17,7 @@ Padarykime vertimus puslapyje index.html:
 ```python
 {% extends "base.html" %}
 {% load i18n %}
-{% block content %}
+{% block "content" %}
   <h1>{% trans "Local library" %}</h1>
   <p>{% trans "Welcome to my Library" %}</p>
   <p>{% trans "Today we have:" %}</p>
