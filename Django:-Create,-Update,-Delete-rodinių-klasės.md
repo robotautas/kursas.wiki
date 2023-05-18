@@ -28,7 +28,7 @@ Sukuriame html, faile user_books.html:
 ```html
 {% extends "base.html" %}
 
-{% block content %}
+{% block "content" %}
     <h1>Mano paimtos knygos</h1>
     {% if books %}
         {% for bookinst in books %}
@@ -71,7 +71,7 @@ Sukuriame html. Jei objekto pavadinimas nenurodytas, jo laukus pasiekiame per ob
 ```html
 {% extends "base.html" %}
 
-{% block content %}
+{% block "content" %}
     <h1>Mano paimta knyga:</h1>
     <hr>
         <ul>
@@ -120,7 +120,7 @@ Sukuriame html, faile user_book_form.html:
 ```python
 {% extends "base.html" %}
 {% load crispy_forms_tags %}
-{% block content %}
+{% block "content" %}
     <div class="content-section">
     <form method="POST">
         {% csrf_token %}
@@ -133,7 +133,7 @@ Sukuriame html, faile user_book_form.html:
         </div>
     </form>
     </div>
-{% endblock content %}
+{% endblock %}
 ```
 
 Įdedame į savo meniu naują punktą, faile base.html:
@@ -297,7 +297,7 @@ user_book_form.html faile:
 ```html
 {% extends "base.html" %}
 {% load crispy_forms_tags %}
-{% block content %}
+{% block "content" %}
     <div class="content-section">
     <form method="POST" action="" enctype="multipart/form-data">
         {% csrf_token %}
@@ -310,7 +310,7 @@ user_book_form.html faile:
         </div>
     </form>
     </div>
-{% endblock content %}
+{% endblock %}
 ```
 
 [Šio patarimo nuoroda](https://webpedia.net/how-to-use-datepicker-in-django)
