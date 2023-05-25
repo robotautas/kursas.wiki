@@ -59,7 +59,7 @@
 * [1 Atsakymas](https://github.com/robotautas/kursas/blob/master/Machine%20Learning/linear_regression_atsakymas.ipynb)
 * [2 Modeliai - klasifikatoriai](https://github.com/robotautas/kursas/blob/master/Machine%20Learning/logistical_regression.ipynb)
 * [2 Užduotis](https://github.com/robotautas/kursas/blob/master/Machine%20Learning/klasifikatoriai_uzduotis.ipynb)
-* [2 Atsakymas](https://github.com/robotautas/kursas/blob/master/Machine%20Learning/klasifikatoriai_atsakymas.ipynb)
+* [2 Atsakymas](https://github.com/robotautas/kursas/blob/master/Machine%20Learning/klasifikatoriai_atsakymas2.ipynb)
 * [3 Modeliai praktikoje](https://github.com/robotautas/kursas/blob/master/Machine%20Learning/modelio_naudojimas.ipynb)
 * [3 Užduotis (atnaujinta), atsakymas](https://github.com/robotautas/kursas/wiki/Modeliai-praktikoje:-u%C5%BEduotis-(atnaujinta))
 * [3 Užduotis](https://github.com/robotautas/kursas/wiki/ML-Praktikoje-U%C5%BEduotis)
