@@ -26,4 +26,5 @@
 * [Pandas NaN reikšmių ir kategorinių stulpelių tvarkymas](https://github.com/robotautas/kursas/blob/master/pandasNANcategorical.ipynb)
 * [Multipass](https://github.com/robotautas/kursas/blob/master/linux_terminalas/vb_linux.md)
 * [Plotly grafikas Django aplinkoje](https://github.com/robotautas/kursas/blob/master/Django/plotly_django/plotly_django.md)
+* [Django Testavimas (kol kas trumpa tema)](https://github.com/robotautas/kursas/blob/master/Django/django_testavimas.md)
 
