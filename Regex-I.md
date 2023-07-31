@@ -3,7 +3,7 @@ Regular expression arba *regex* yra simbolių seka, kurios pagalba kuriame paie�
 ar suvesta informacija atitinka standartus (pvz. email), surasti kažkokias atkarpas tekste ir pan pobūdžio 
 užduotims vykdyti.
 
-www.pythex.org - svetainė, kurioje galima praktikuotis, tikrinti savo regex šablonus. Pvz. įvedus vieną raidę a, regex
+[pythex.org](https://pythex.org/) - svetainė, kurioje galima praktikuotis, tikrinti savo regex šablonus. Pvz. įvedus vieną raidę a, regex
 išgaudo visas raides tikrinamame tekste.
 
 ![a](https://github.com/robotautas/kursas/blob/master/RegEx/01a.png)
