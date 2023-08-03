@@ -37,38 +37,40 @@ enhance_image('dog.jpg', 2, 0, 5, 1, True)
 ### 3
 
 ```python
-from PIL import Image
+from PIL import Image, ImageEnhance
 import os
+
 
 def get_list(folder):
     files = os.listdir(folder)
     images = []
-    for i in files:
-        if i.endswith(('.jpg', '.png')):
-           images.append(folder+'/'+i) 
+    for file in files:
+        if file.endswith((".jpg", ".png")):
+            images.append(file)
     return images
 
+
 def pic_resize(pic, height):
-    im = Image.open(pic)
-    width = round(im.size[1]/im.size[0]*height)
-    im = im.resize((height, width))
-    return im
+    width = round(pic.size[1] / pic.size[0] * height)
+    pic = pic.resize((height, width))
+    return pic
+
 
 def optimize_images(folder, height):
-    os.mkdir(f'{folder}/optimized')
-    logo = Image.open('logo_cropped.png')
-    pic_num = 0
-    for i in get_list(folder):
-        pic = Image.open(i)
-        pic = pic_resize(i, height)
-        logo_location = (
-            pic.size[0]-logo.size[0],
-            pic.size[1]-logo.size[1], 
-            pic.size[0], 
-            pic.size[1])
+    try:
+        os.mkdir(f"{folder}\optimized")
+    except:
+        print("Toks katalogas jau yra")
+    logo = Image.open("logo_cropped.png")
+    for image in get_list(folder):
+        pic = Image.open(f"{folder}\{image}")
+        pic = pic_resize(pic, height)
+        logo_location = (pic.size[0] - logo.size[0], pic.size[1] - logo.size[1], pic.size[0], pic.size[1])
         pic.paste(logo, logo_location, logo)
-        pic_num += 1
-        pic.save(f'{folder}/optimized/picture_{pic_num}.png')
+        filename = os.path.splitext(image)[0]
+        extension = os.path.splitext(image)[1]
+        pic.save(f"{folder}\optimized\{filename}_optimized{extension}")
+
 ```
 
 ### 4
