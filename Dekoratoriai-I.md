@@ -11,7 +11,7 @@ Primityvus pavyzdys:
 
 Turime funkciją, kuri grąžina tekstą:
 
-```pythonstub
+```python
 def returns_string(some_string):
     return some_string
 ```
