@@ -14,7 +14,6 @@
 * [Testavimo programa](https://github.com/DonatasNoreika/Python-pamokos/wiki/Testavimo-programa-(su-konsole,-2-etapai)) (su konsole, 2 etapai)
 * [Prekių užsakymo programa ](https://github.com/DonatasNoreika/Python-pamokos/wiki/Preki%C5%B3-u%C5%BEsakymo-programa) (Flask, SQLAlchemy, Django)
 * [Projektų valdymo programa](https://github.com/robotautas/kursas/wiki/Projekt%C5%B3-valdymo-programa-(Django)) (Django)
-* [Užduočių planavimo programa (TODO list)](https://github.com/robotautas/kursas/wiki/U%C5%BEduo%C4%8Di%C5%B3-planavimo-programa-(TODO-list)-(su-Django)) (su Django)
 * [Žaidimas "Atspėk skaičių"](https://github.com/robotautas/kursas/wiki/%C5%BDaidimas-%22Atsp%C4%97k-skai%C4%8Di%C5%B3%22)
 
 
