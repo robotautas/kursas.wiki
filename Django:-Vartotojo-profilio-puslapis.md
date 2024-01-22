@@ -129,10 +129,11 @@ Susikuriame naują vartotoją per registracijos formą ir pasitikrinkite, ar aut
 
 # Padarome profilio puslapį redaguojamą
 
-Šį kartą naudosime supaprastintas Crispy formas. Tam reikės įsidiegti tai:
+Šį kartą naudosime supaprastintas Crispy formas.
 
 Jei dirbame su **Bootstrap4** (tai galima pasižiūrėti base.html failo viršuje):
 
+Reikės įsidiegti tai:
 ```console
 pip install django-crispy-forms crispy-bootstrap4
 ```
@@ -158,8 +159,9 @@ settings.py gale:
 CRISPY_TEMPLATE_PACK = 'bootstrap4'
 ```
 
-Jei dirbame su Bootstrap5:
+Jei dirbame su **Bootstrap5**:
 
+Reikės įsidiegti tai:
 ```console
 pip install django-crispy-forms crispy-bootstrap5
 ```
