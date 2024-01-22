@@ -141,43 +141,54 @@ def form_valid(self, form):
 
 Kad knygos įrašą leistų atnaujinti tik tam vartotojui, kuris yra nurodytas jos reader lauke, paveldime UserPassesTestMixin ir perrašome metodą test_func, kuris gražina True tik tuomet, kai reader laukas sutampa su prisijungusiu vartotoju.
 ```python
+from django.views import generic
+from django.contrib.auth.mixins import LoginRequiredMixin
 from django.contrib.auth.mixins import UserPassesTestMixin
-
-from django.views.generic import (
-    ListView,
-    DetailView,
-    CreateView,
-    UpdateView,
-)
 
 class BookByUserUpdateView(LoginRequiredMixin, UserPassesTestMixin, UpdateView):
     model = BookInstance
     fields = ['book', 'due_back']
-    success_url = "/library/mybooks/"
-    template_name = 'user_book_form.html'
+    success_url = "/library/instances/"
+    template_name = 'instance_form.html'
 
     def form_valid(self, form):
         form.instance.reader = self.request.user
         return super().form_valid(form)
 
     def test_func(self):
-        book = self.get_object()
-        return self.request.user == book.reader
+        instance = self.get_object()
+        return instance.reader == self.request.user
 ```
 
 Sukuriame path, faile library/urls:
 ```python
-    path('mybooks/<int:pk>/update', views.BookByUserUpdateView.as_view(), name='my-book-update'),
+    path('instances/<int:pk>/update', views.BookInstanceUpdateView.as_view(), name='instance_update'),
 ```
 
 Įdedame atnaujinimo nuorodą į failą user_book.html:
 ```html
-        <li><strong>Gražinimo terminas:</strong> {{object.due_back}}</li>
-            {% if object.reader == user %}
-            <div>
-                <a class="btn btn-secondary btn-sm mt-1 mb-1" href="{% url 'my-book-update' object.id %}">Redaguoti</a>
-            </div>
-            {% endif %}
+{% extends "base.html" %}
+
+{% block "title" %}Knygų egzemplioriai{% endblock%}
+
+{% block "content" %}
+
+<a class="btn btn-secondary btn-sm mt-1 mb-1" href="{% url 'instance_new' %}">Naujas egzempliorius</a>
+<br>
+<br>
+<h1>Egzemplioriai:</h1>
+{% for instance in instances %}
+<p><a href="{% url 'instance' instance.pk %}">{{ instance.book }}</a> - {{ instance.uuid }}<span class="{% if instance.is_overdue %}text-danger{% endif %}"> ({{ instance.due_back }},
+    {{ instance.get_status_display }})</span></p>
+{% if instance.reader == user %}
+<div>
+    <a class="btn btn-secondary btn-sm mt-1 mb-1" href="{% url 'instance_update' instance.id %}">Redaguoti</a>
+</div>
+{% endif %}
+<hr>
+
+{% endfor %}
+{% endblock %}
 ```
 
 ## DeleteView klasė
