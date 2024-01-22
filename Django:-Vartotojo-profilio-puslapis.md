@@ -197,8 +197,7 @@ from django.contrib.auth.models import User
 class BookReviewForm(forms.ModelForm):
     class Meta:
         model = BookReview
-        fields = ('content', 'book', 'reviewer',)
-        widgets = {'book': forms.HiddenInput(), 'reviewer': forms.HiddenInput()}
+        fields = ['content']
 
 class UserUpdateForm(forms.ModelForm):
     email = forms.EmailField()
