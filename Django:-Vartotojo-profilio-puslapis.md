@@ -326,28 +326,15 @@ class Profile(models.Model):
 
 Dabar, prisegus naują failą profilyje, jis bus automatiškai sumažinamas iki 300x300 taškų.
 
-Dabar galime vartotojo nuotraukas atvaizduoti ir puslapiuose, kurie turi ryšį su vartotoju, pavyzdžiui faile user_books.html:
+Dabar galime vartotojo nuotraukas atvaizduoti ir puslapiuose, kurie turi ryšį su vartotoju, pavyzdžiui faile book.html, prie kiekvieno komentaro:
 ```html
-{% extends "base.html" %}
-
-{% block "content" %}
-    <h1>Mano paimtos knygos</h1>
-
-    {% if books %}
-    <ul>
-
-      {% for bookinst in books %}
-        <img class="rounded-circle" style="width: 30px" src="{{bookinst.reader.profilis.nuotrauka.url}}">
-      <li class="{% if bookinst.is_overdue %}text-danger{% endif %}">
-        <a href="{% url 'book-detail' bookinst.book.pk %}">{{bookinst.book.title}}</a> ({{ bookinst.due_back }})
-      </li>
-      {% endfor %}
-    </ul>
-
-    {% else %}
-      <p>There are no books borrowed.</p>
-    {% endif %}
-{% endblock %}
+<p><strong>Komentarai:</strong></p>
+{% for review in book.reviews.all %}
+<img class="rounded-circle account-img" style="width: 30px" src="{{ review.reviewer.profile.photo.url }}"><br/>
+<strong>{{ review.reviewer }}</strong>, <em>{{ review.date_created }}</em>
+<p>{{ review.content }}</p>
+<hr>
+{% endfor %}
 ```
 
  ## Užduotis
