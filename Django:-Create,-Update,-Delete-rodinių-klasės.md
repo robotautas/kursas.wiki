@@ -3,82 +3,73 @@
 ## ListView klasė
 
 Iš pradžių sukuriame (patobuliname jau įprastą ListView). Tam, kad šį puslapį galėtų peržiūrėti tik prisijungę vartotojai, paveldime LoginRequiredMixin. Faile library/views:
-```python
-from django.contrib.auth.mixins import LoginRequiredMixin
-from django.views.generic import ListView
 
-class LoanedBooksByUserListView(LoginRequiredMixin, ListView):
+```python
+from django.views import generic
+from django.contrib.auth.mixins import LoginRequiredMixin
+
+class BookInstanceListView(LoginRequiredMixin, generic.ListView):
     model = BookInstance
-    context_object_name = 'books'
-    template_name = 'user_books.html'
-    paginate_by = 10
+    context_object_name = "instances"
+    template_name = 'instances.html'
 
     def get_queryset(self):
-        return BookInstance.objects.filter(reader=self.request.user).order_by('due_back')
+        return BookInstance.objects.filter(reader=self.request.user)
 ```
 
 Sukuriame path, faile library/urls:
 ```python
-path('mybooks/', views.LoanedBooksByUserListView.as_view(), name='my-borrowed'),
+    path('instances/', views.BookInstanceListView.as_view(), name='instances'),
 ```
 
-Sukuriame html, faile user_books.html:
+Sukuriame html, faile instances.html:
+
 ```html
 {% extends "base.html" %}
-
+{% block "title" %}Knygų egzemplioriai{% endblock%}
 {% block "content" %}
-    <h1>Mano paimtos knygos</h1>
-    {% if books %}
-        {% for bookinst in books %}
-    <hr>
-        <ul>
 
-        <img class="rounded-circle" src="{{bookinst.reader.profilis.nuotrauka.url}}">
-        <li><strong class="{% if bookinst.is_overdue %}text-danger{% endif %}">Pavadinimas: {{bookinst.book.title}}</strong></li>
-        <li><strong>Gražinimo terminas:</strong> {{bookinst.due_back}}</li>
-        <br/>
-        <a class="btn btn-primary" href="{{ bookinst.pk }}" role="button">Peržiūrėti</a>
-      </li>
-
-    </ul>
+<h1>Egzemplioriai:</h1>
+{% for instance in instances %}
+<p><a href="{% url 'instance' instance.pk %}">{{ instance.book }}</a> - {{ instance.uuid }}<span class="{% if instance.is_overdue %}text-danger{% endif %}"> ({{ instance.due_back }},
+    {{ instance.get_status_display }})</span></p>
+<hr>
 {% endfor %}
-    {% else %}
-      <p>There are no books borrowed.</p>
-    {% endif %}
 {% endblock %}
 ```
 
 ## DetailView klasė
-```python
-from django.views.generic import (
-    ListView,
-    DetailView,
-)
 
-class BookByUserDetailView(LoginRequiredMixin, DetailView):
+```python
+from django.views import generic
+from django.contrib.auth.mixins import LoginRequiredMixin
+
+class BookInstanceDetailView(LoginRequiredMixin, generic.DetailView):
     model = BookInstance
-    template_name = 'user_book.html'
+    context_object_name = "instance"
+    template_name = "instance.html"
 ```
 
 Sukuriame path, faile library/urls:
 ```python
-path('mybooks/<int:pk>', views.BookByUserDetailView.as_view(), name='my-book'),
+    path('instances/<int:pk>', views.BookInstanceDetailView.as_view(), name="instance"),
 ```
 
-Sukuriame html. Jei objekto pavadinimas nenurodytas, jo laukus pasiekiame per object.. Faile user_book.html:
+Sukuriame html. Jei objekto pavadinimas nenurodytas, jo laukus pasiekiame per object.. Faile instance.html.html:
+
 ```html
 {% extends "base.html" %}
 
+{% block "title" %}Mano Knyga{% endblock%}
+
 {% block "content" %}
-    <h1>Mano paimta knyga:</h1>
-    <hr>
-        <ul>
-        <img class="rounded-circle" src="{{object.reader.profilis.nuotrauka.url}}">
-        <li><strong class="{% if object.is_overdue %}text-danger{% endif %}">Pavadinimas: {{object.book.title}}</strong></li>
-        <li><strong>Gražinimo terminas:</strong> {{object.due_back}}</li>
-        <br/>
-      </li>
-    </ul>
+
+<h1>Paimta knyga:</h1>
+<p>{{ instance.book }} - {{ instance.uuid }}<span class="{% if instance.is_overdue %}text-danger{% endif %}"> ({{ instance.due_back }},
+    {{ instance.get_status_display }})</span></p>
+<img class="rounded-circle" src="{{ instance.reader.profile.photo.url }}">
+<p>{{ instance.reader.username }}</p>
+<hr>
 {% endblock %}
 ```
 
