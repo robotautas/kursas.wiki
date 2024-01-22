@@ -2,8 +2,6 @@
 
 ## ListView klasė
 
-**Dėmesio:** perdaryti bookinstance klasę, kad pk būtų standartinis. *Arba naudoti urlpatternuose <str:pk> arba <uuid:pk>, o viewsuose user_books.html  href attributuose nurodyti bookinst.pk :)* 
-
 Iš pradžių sukuriame (patobuliname jau įprastą ListView). Tam, kad šį puslapį galėtų peržiūrėti tik prisijungę vartotojai, paveldime LoginRequiredMixin. Faile library/views:
 ```python
 from django.contrib.auth.mixins import LoginRequiredMixin
