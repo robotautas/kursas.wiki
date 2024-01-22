@@ -125,30 +125,19 @@ class LibraryConfig(AppConfig):
         from .signals import create_profile, save_profile
 ```
 
-Įrašome į settings.py:
-```python
-INSTALLED_APPS = [
-    'tinymce',
-    'library.apps.LibraryConfig',
-    'django.contrib.admin',
-    'django.contrib.auth',
-    'django.contrib.contenttypes',
-    'django.contrib.sessions',
-    'django.contrib.messages',
-    'django.contrib.staticfiles',
-]
-```
-
 Susikuriame naują vartotoją per registracijos formą ir pasitikrinkite, ar automatiškai susikūrė jo profilis. Taip pat, ar profilio puslapyje matoma jo informacija (default nuotrauka).
 
 # Padarome profilio puslapį redaguojamą
 
 Šį kartą naudosime supaprastintas Crispy formas. Tam reikės įsidiegti tai:
+
+Jei dirbame su **Bootstrap4** (tai galima pasižiūrėti base.html failo viršuje):
+
 ```console
 pip install django-crispy-forms crispy-bootstrap4
 ```
 
-Įdėti į settings.py:
+Į settings.py įdėti:
 ```python
 INSTALLED_APPS = [
     'tinymce',
@@ -167,6 +156,34 @@ INSTALLED_APPS = [
 settings.py gale:
 ```python
 CRISPY_TEMPLATE_PACK = 'bootstrap4'
+```
+
+Jei dirbame su Bootstrap5:
+
+```console
+pip install django-crispy-forms crispy-bootstrap5
+```
+
+```python
+INSTALLED_APPS = [
+    'tinymce',
+    'library.apps.LibraryConfig',
+    'crispy_forms',
+    'crispy_bootstrap5',
+    'django.contrib.admin',
+    'django.contrib.auth',
+    'django.contrib.contenttypes',
+    'django.contrib.sessions',
+    'django.contrib.messages',
+    'django.contrib.staticfiles',
+]
+```
+
+settings.py gale:
+```python
+
+CRISPY_ALLOWED_TEMPLATE_PACKS = "bootstrap5"
+CRISPY_TEMPLATE_PACK = 'bootstrap5'
 ```
 
 Susikuriame vartotojo ir profilio atnaujinimo formas faile library/forms.py:
