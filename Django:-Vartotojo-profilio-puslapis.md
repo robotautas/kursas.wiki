@@ -47,9 +47,9 @@ Galiausiai sukuriame naują profile.html:
 
 Įdedame į library/admin.py:
 ```python
-from .models import Author, Genre, Book, BookInstance, BookReview, Profilis
+from .models import Author, Genre, Book, BookInstance, BookReview, Profile
 
-admin.site.register(Profilis)
+admin.site.register(Profile)
 ```
 
 Įdedame naują nuorodą į meniu, paveikslėlio ir vartotojo vardo tage, faile base.html:
