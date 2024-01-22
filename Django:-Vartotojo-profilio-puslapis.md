@@ -310,7 +310,7 @@ Dabar galime vartotojo nuotraukas atvaizduoti ir puslapiuose, kurie turi ryšį 
     <ul>
 
       {% for bookinst in books %}
-        <img class="rounded-circle" src="{{bookinst.reader.profilis.nuotrauka.url}}">
+        <img class="rounded-circle" style="width: 30px" src="{{bookinst.reader.profilis.nuotrauka.url}}">
       <li class="{% if bookinst.is_overdue %}text-danger{% endif %}">
         <a href="{% url 'book-detail' bookinst.book.pk %}">{{bookinst.book.title}}</a> ({{ bookinst.due_back }})
       </li>
