@@ -12,9 +12,6 @@ class BookInstanceListView(LoginRequiredMixin, generic.ListView):
     model = BookInstance
     context_object_name = "instances"
     template_name = 'instances.html'
-
-    def get_queryset(self):
-        return BookInstance.objects.filter(reader=self.request.user)
 ```
 
 Sukuriame path, faile library/urls:
