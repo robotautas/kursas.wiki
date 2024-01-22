@@ -76,17 +76,14 @@ Sukuriame html. Jei objekto pavadinimas nenurodytas, jo laukus pasiekiame per ob
 ## CreateView klasė
 
 ```python
-from django.views.generic import (
-    ListView,
-    DetailView,
-    CreateView,
-)
+from django.views import generic
+from django.contrib.auth.mixins import LoginRequiredMixin
 
-class BookByUserCreateView(LoginRequiredMixin, CreateView):
+class BookByUserCreateView(LoginRequiredMixin, generic.CreateView):
     model = BookInstance
     fields = ['book', 'due_back']
-    success_url = "/library/mybooks/"
-    template_name = 'user_book_form.html'
+    success_url = "/library/instances/"
+    template_name = 'instance_form.html'
 
     def form_valid(self, form):
         form.instance.reader = self.request.user
@@ -95,7 +92,7 @@ class BookByUserCreateView(LoginRequiredMixin, CreateView):
 
 Sukuriame path, faile library/urls:
 ```python
-path('mybooks/new', views.BookByUserCreateView.as_view(), name='my-borrowed-new'),
+    path('instances/new', views.BookInstanceCreateView.as_view(), name='instance_new'),
 ```
 
 Prie knygos egzemplioriaus pridedame metodą:
@@ -105,29 +102,29 @@ Prie knygos egzemplioriaus pridedame metodą:
         return reverse('book-detail', args=[str(self.id)])
 ```
 
-Sukuriame html, faile user_book_form.html:
+Sukuriame html, faile instance_form.html:
 ```python
 {% extends "base.html" %}
-{% load crispy_forms_tags %}
+{% block "title" %}Egzemplioriaus kūrimas/redagavimas{% endblock%}
+
 {% block "content" %}
-    <div class="content-section">
+<div class="content-section">
     <form method="POST">
-        {% csrf_token %}
-        <fieldset class="form-group">
-            <legend class="border-bottom mb-4">Naujas knygos egzempliorius</legend>
-            {{ form|crispy }}
-        </fieldset>
+    {% csrf_token %}
+    {% load crispy_forms_tags %}
+        <legend class="border-bottom mb-4">Knygos Egzemplioriaus kūrimas/redagavimas</legend>
+        {{ form|crispy }}
         <div class="form-group">
             <button class="btn btn-outline-info" type="submit">Išsaugoti</button>
         </div>
     </form>
-    </div>
+</div>
 {% endblock %}
 ```
 
 Įdedame į savo meniu naują punktą, faile base.html:
 ```python
-<li class="nav-item"><a class="nav-link" href="{% url 'my-borrowed-new'%}?next=/library">{% trans "New" %}</a></li>
+<a class="btn btn-secondary btn-sm mt-1 mb-1" href="{% url 'instance_new' %}">Naujas egzempliorius</a>
 ```
 
 PAPILDOMAI:
