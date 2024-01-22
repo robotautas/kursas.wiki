@@ -119,7 +119,7 @@ Sukuriame html, faile instance_form.html:
 {% endblock %}
 ```
 
-Įdedame į savo meniu naują punktą, faile base.html:
+Įdedame į instances.html įdedame:
 ```python
 <a class="btn btn-secondary btn-sm mt-1 mb-1" href="{% url 'instance_new' %}">Naujas egzempliorius</a>
 ```
