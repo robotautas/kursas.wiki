@@ -273,39 +273,31 @@ def profile(request):
 
 Atnaujiname puslapį profile.html:
 ```html
-
 {% extends "base.html" %}
-{% load crispy_forms_tags %}
+{% block "title" %}Vartotojo profilis{% endblock %}
+
 {% block "content" %}
-    <div class="content-section">
-        {% if messages %}
-        {% for message in messages %}
-        <div class="alert alert-danger" role="alert">
-            {{ message }}
-        </div>
-        {% endfor %}
-        {% endif %}
-      <div class="media">
+{% load crispy_forms_tags %}
+<div class="content-section">
+    <div class="media">
         <img class="rounded-circle account-img" src="{{ user.profile.photo.url }}">
-        <div class="media-body">
-          <h2 class="account-heading">{{ user.username }}</h2>
-          <p class="text-secondary">{{ user.email }}</p>
-          <p class="text-secondary">Vardas: {{ user.first_name }}</p>
-          <p class="text-secondary">Pavardė: {{ user.last_name }}</p>
-        </div>
-      </div>
-       <form method="POST" enctype="multipart/form-data">
-            {% csrf_token %}
-            <fieldset class="form-group">
-                <legend class="border-bottom mb-4">Profilio info</legend>
-                {{ u_form|crispy }}
-                {{ p_form|crispy }}
-            </fieldset>
-            <div class="form-group">
-                <button class="btn btn-outline-info" type="submit">Atnaujinti</button>
-            </div>
-        </form>
+        <h2 class="account-heading">{{ user.username }}</h2>
+        <p class="text-secondary">{{ user.email }}</p>
+        <p class="text-secondary">Vardas: {{ user.first_name }}</p>
+        <p class="text-secondary">Pavardė: {{ user.last_name }}</p>
     </div>
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+        <fieldset>
+            <legend class="border-bottom mb-4">Profilio info</legend>
+            {{ u_form|crispy }}
+            {{ p_form|crispy }}
+        </fieldset>
+        <div class="form-group">
+            <button class="btn btn-outline-info" type="submit">Atnaujinti</button>
+        </div>
+    </form>
+</div>
 {% endblock %}
 ```
 
