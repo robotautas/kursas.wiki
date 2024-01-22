@@ -83,11 +83,11 @@ Kad vartotojui nepriskyrus jokios nuotraukos, būtų rodoma numatytoji, į media
 
 ```bash
 >>> from django.contrib.auth.models import User
->>> from library.models import Profilis
+>>> from library.models import Profile
 >>>
 >>> for u in User.objects.all():
 ...     try:
-...         profile = Profilis(user=u)
+...         profile = Profile(user=u)
 ...         profile.save()
 ...     except:
 ...         pass
@@ -99,26 +99,24 @@ Sukuriame failą library/signals.py:
 from django.db.models.signals import post_save  # signalas (būna įvairių)
 from django.contrib.auth.models import User     # siuntėjas
 from django.dispatch import receiver            # priėmėjas (dekoratorius)
-from .models import Profilis
+from .models import Profile
 
 # Sukūrus vartotoją automatiškai sukuriamas ir profilis.
 @receiver(post_save, sender=User) # jeigu išsaugojamas User objektas, inicijuojama f-ja po dekoratoriumi
 def create_profile(sender, instance, created, **kwargs): # instance yra ką tik sukurtas User objektas.
     if created:
-        Profilis.objects.create(user=instance)
-        print('KWARGS: ', kwargs)
+        Profile.objects.create(user=instance)
 
 
 # Pakoregavus vartotoją, išsaugomas ir profilis
 @receiver(post_save, sender=User)
 def save_profile(sender, instance, **kwargs):
-    instance.profilis.save()
+    instance.profile.save()
 ```
 
 Jei nėra, sukuriame failą library/apps.py:
 ```python
 from django.apps import AppConfig
-
 
 class LibraryConfig(AppConfig):
     name = 'library'
