@@ -142,7 +142,7 @@ pip install django-crispy-forms crispy-bootstrap4
 ```python
 INSTALLED_APPS = [
     'tinymce',
-    'library.apps.LibraryConfig',
+    'library',
     'crispy_forms',
     'crispy_bootstrap4',
     'django.contrib.admin',
@@ -169,7 +169,7 @@ pip install django-crispy-forms crispy-bootstrap5
 ```python
 INSTALLED_APPS = [
     'tinymce',
-    'library.apps.LibraryConfig',
+    'library',
     'crispy_forms',
     'crispy_bootstrap5',
     'django.contrib.admin',
