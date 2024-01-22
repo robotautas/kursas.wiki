@@ -4,9 +4,9 @@ Padarysime, kad prie vartotojo leistų prisegti nuotrauką. Ši informacija bus 
 
 Sukuriame naują modelį faile models.py:
 ```python
-class Profilis(models.Model):
+class Profile(models.Model):
     user = models.OneToOneField(User, on_delete=models.CASCADE)
-    nuotrauka = models.ImageField(default="profile_pics/default.png", upload_to="profile_pics")
+    photo = models.ImageField(default="profile_pics/default.png", upload_to="profile_pics")
 
     def __str__(self):
         return f"{self.user.username} profilis"
@@ -17,25 +17,27 @@ Sukuriame rodinį faile views.py:
 from django.contrib.auth.decorators import login_required
 
 @login_required
-def profilis(request):
-    return render(request, 'profilis.html')
+def profile(request):
+    return render(request, 'profile.html')
 ```
 
 Įdedame naują urls'ą į library/urls:
 ```python
-    path('profilis/', views.profilis, name='profilis'),
+    path('profile/', views.profile, name='profile'),
 ```
 
-Galiausiai sukuriame naują profilis.html:
+Galiausiai sukuriame naują profile.html:
 ```html
 {% extends "base.html" %}
 {% block "content" %}
     <div class="content-section">
       <div class="media">
-        <img class="rounded-circle account-img" src="{{ user.profilis.nuotrauka.url }}">
+        <img class="rounded-circle account-img" src="{{ user.profile.photo.url }}">
         <div class="media-body">
           <h2 class="account-heading">{{ user.username }}</h2>
           <p class="text-secondary">{{ user.email }}</p>
+          <p class="text-secondary">Vardas: {{ user.first_name }}</p>
+          <p class="text-secondary">Pavardė: {{ user.last_name }}</p>
         </div>
       </div>
       <!-- FORM HERE -->
@@ -190,7 +192,7 @@ CRISPY_TEMPLATE_PACK = 'bootstrap5'
 
 Susikuriame vartotojo ir profilio atnaujinimo formas faile library/forms.py:
 ```python
-from .models import Profilis
+from .models import Profile
 from django import forms
 from django.contrib.auth.models import User
 
@@ -204,41 +206,41 @@ class UserUpdateForm(forms.ModelForm):
 
     class Meta:
         model = User
-        fields = ['username', 'email']
+        fields = ['email', 'first_name', 'last_name']
 
 
-class ProfilisUpdateForm(forms.ModelForm):
+class ProfileUpdateForm(forms.ModelForm):
     class Meta:
-        model = Profilis
-        fields = ['nuotrauka']
+        model = Profile
+        fields = ['photo']
 ```
 
 Pakeičiame profilio rodinį taip, kad į puslapį būtų užkrautos abi anksčiau sukurtos formos, kartu su prieš tai buvusiais įrašais. Abi jas validavus, jos abi išsaugomos, pranešama apie sėkmingą atnaujinimą ir gražinama į tą patį puslapį. Faile views.py:
 ```python
-from .forms import BookReviewForm, UserUpdateForm, ProfilisUpdateForm
+from .forms import BookReviewForm, UserUpdateForm, ProfileUpdateForm
 
 @login_required
-def profilis(request):
+def profile(request):
     if request.method == "POST":
         u_form = UserUpdateForm(request.POST, instance=request.user)
-        p_form = ProfilisUpdateForm(request.POST, request.FILES, instance=request.user.profilis)
+        p_form = ProfileUpdateForm(request.POST, request.FILES, instance=request.user.profile)
         if u_form.is_valid() and p_form.is_valid():
             u_form.save()
             p_form.save()
             messages.success(request, f"Profilis atnaujintas")
-            return redirect('profilis')
+            return redirect('profile')
     else:
         u_form = UserUpdateForm(instance=request.user)
-        p_form = ProfilisUpdateForm(instance=request.user.profilis)
+        p_form = ProfileUpdateForm(instance=request.user.profilis)
 
     context = {
         'u_form': u_form,
         'p_form': p_form,
     }
-    return render(request, 'profilis.html', context)
+    return render(request, 'profile.html', context)
 ```
 
-Atnaujiname puslapį profilis.html:
+Atnaujiname puslapį profile.html:
 ```html
 
 {% extends "base.html" %}
@@ -253,10 +255,12 @@ Atnaujiname puslapį profilis.html:
         {% endfor %}
         {% endif %}
       <div class="media">
-        <img class="rounded-circle account-img" src="{{ user.profilis.nuotrauka.url }}">
+        <img class="rounded-circle account-img" src="{{ user.profile.photo.url }}">
         <div class="media-body">
           <h2 class="account-heading">{{ user.username }}</h2>
           <p class="text-secondary">{{ user.email }}</p>
+          <p class="text-secondary">Vardas: {{ user.first_name }}</p>
+          <p class="text-secondary">Pavardė: {{ user.last_name }}</p>
         </div>
       </div>
        <form method="POST" enctype="multipart/form-data">
@@ -280,20 +284,20 @@ Profilio modelyje perrašome save metodą. Faile models.py:
 ```python
 from PIL import Image
 
-class Profilis(models.Model):
+class Profile(models.Model):
     user = models.OneToOneField(User, on_delete=models.CASCADE)
-    nuotrauka = models.ImageField(default="default.png", upload_to="profile_pics")
+    photo = models.ImageField(default="default.png", upload_to="profile_pics")
 
     def __str__(self):
         return f"{self.user.username} profilis"
 
     def save(self, *args, **kwargs):
         super().save(*args, **kwargs)
-        img = Image.open(self.nuotrauka.path)
+        img = Image.open(self.photo.path)
         if img.height > 300 or img.width > 300:
             output_size = (300, 300)
             img.thumbnail(output_size)
-            img.save(self.nuotrauka.path)
+            img.save(self.photo.path)
 
 ``` 
 
