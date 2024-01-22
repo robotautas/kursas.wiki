@@ -133,7 +133,7 @@
 
 **Django**
 
-* [1. Modeliai](https://github.com/robotautas/kursas/blob/master/Django/MDs2/django2.md)
+* [1. Įžanga, Modeliai](https://github.com/robotautas/kursas/blob/master/Django/MDs2/django2.md)
 * [2. Administratoriaus svetainė](https://github.com/robotautas/kursas/blob/master/Django/MDs3/django3.md)
 * [3. Šablonai](https://github.com/robotautas/kursas/blob/master/Django/MDs4/django4.md)
 * [4. Views](https://github.com/robotautas/kursas/blob/master/Django/MDs5/django5.md)
