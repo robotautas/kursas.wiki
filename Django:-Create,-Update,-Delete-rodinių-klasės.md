@@ -267,20 +267,20 @@ Sukuriame html, faile user_book_delete.html:
 models.py faile, modelyje turi būti DateField (arba DateTimeField?):
 ```python
 class BookInstance(models.Model):
-    """Modelis, aprašantis konkrečios knygos kopijos būseną"""
-    book = models.ForeignKey('Book', on_delete=models.SET_NULL, null=True)
-    due_back = models.DateField('Bus prieinama', null=True, blank=True)
-    reader = models.ForeignKey(User, on_delete=models.SET_NULL, null=True, blank=True)
+    uuid = models.UUIDField(default=uuid.uuid4)
+    book = models.ForeignKey(to="Book", verbose_name="Knyga", on_delete=models.CASCADE, related_name="instances")
+    due_back = models.DateField(verbose_name="Bus prieinama", null=True, blank=True)
+    reader = models.ForeignKey(to=User, on_delete=models.SET_NULL, null=True, blank=True)
 ```
 
 view.py faile, CreateView klasėje:
 ```python
-class BookByUserCreateView(LoginRequiredMixin, CreateView):
+class BookInstanceCreateView(LoginRequiredMixin, generic.CreateView):
     model = BookInstance
     # fields = ['book', 'due_back']
-    success_url = "/library/mybooks/"
-    template_name = 'user_book_form.html'
-    form_class = UserBookCreateForm
+    success_url = "/library/instances/"
+    template_name = 'instance_form.html'
+    form_class = InstanceForm
 
     def form_valid(self, form):
         form.instance.reader = self.request.user
@@ -303,24 +303,24 @@ class UserBookCreateForm(forms.ModelForm):
 
 Dėmesio: jei lauke norite nustatyti DateTime lauką, tai yra ir datą ir laiką, DateInput klasėje input_type reikšmę pakeiskite iš 'date' į "datetime-local".
 
-user_book_form.html faile:
+instance_form.html faile:
 
 ```html
 {% extends "base.html" %}
-{% load crispy_forms_tags %}
+{% block "title" %}Egzemplioriaus kūrimas/redagavimas{% endblock%}
+
 {% block "content" %}
-    <div class="content-section">
-    <form method="POST" action="" enctype="multipart/form-data">
-        {% csrf_token %}
-        <fieldset class="form-group">
-            <legend class="border-bottom mb-4">Naujas knygos egzempliorius</legend>
-            {{ form|crispy }}
-        </fieldset>
+<div class="content-section">
+    <form method="POST">
+    {% csrf_token %}
+    {% load crispy_forms_tags %}
+        <legend class="border-bottom mb-4">Knygos Egzemplioriaus kūrimas/redagavimas</legend>
+        {{ form|crispy }}
         <div class="form-group">
             <button class="btn btn-outline-info" type="submit">Išsaugoti</button>
         </div>
     </form>
-    </div>
+</div>
 {% endblock %}
 ```
 
