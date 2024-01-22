@@ -147,8 +147,8 @@
 * [**Užduotis: Autoservisas**](https://github.com/robotautas/kursas/wiki/Django-u%C5%BEduotis:-Autoservisas)
 * [Django diegimas į serverį](https://github.com/robotautas/kursas/blob/master/Django/MDs10/django10.md)
 * [Django diegimas į serverį 2](https://github.com/robotautas/kursas/wiki/Django-diegimas-%C4%AF-server%C4%AF-2)
-* [Kodas iki 6-tos dalies](https://github.com/robotautas/kursas/tree/master/Django/Code/mysite)
-* [Kodas nuo 6-tos dalies](https://github.com/robotautas/kursas/tree/master/Django/Code_nuo_6/mysite)
+* [Biblioteka: kodas iki 6-tos dalies](https://github.com/robotautas/kursas/tree/master/Django/Code/mysite)
+* [Biblioteka: kodas nuo 6-tos dalies](https://github.com/robotautas/kursas/tree/master/Django/Code_nuo_6/mysite)
 
 **Django REST**
 
