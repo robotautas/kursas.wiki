@@ -193,59 +193,73 @@ Sukuriame path, faile library/urls:
 
 ## DeleteView klasė
 ```python
-from django.views.generic import (
-    ListView,
-    DetailView,
-    CreateView,
-    UpdateView,
-    DeleteView,
-)
+from django.views import generic
+from django.contrib.auth.mixins import LoginRequiredMixin
+from django.contrib.auth.mixins import UserPassesTestMixin
 
-class BookByUserDeleteView(LoginRequiredMixin, UserPassesTestMixin, DeleteView):
+class BookInstanceDeleteView(LoginRequiredMixin, UserPassesTestMixin, generic.DeleteView):
     model = BookInstance
-    success_url = "/library/mybooks/"
-    template_name = 'user_book_delete.html'
+    success_url = "/library/instances/"
+    context_object_name = "instance"
+    template_name = 'instance_delete.html'
 
     def test_func(self):
-        book = self.get_object()
-        return self.request.user == book.reader
+        instance = self.get_object()
+        return instance.reader == self.request.user
 ```
 
 Sukuriame path, faile library/urls:
 ```python
-path('mybooks/<int:pk>/delete', views.BookByUserDeleteView.as_view(), name='my-book-delete'),
+    path('instances/<int:pk>/delete', views.BookInstanceDeleteView.as_view(), name='instance_delete'),
 ```
 
 Sukuriame html, faile user_book_delete.html:
 ```html
 {% extends "base.html" %}
-{% load crispy_forms_tags %}
+{% block "title" %}Egzemplioriaus trynimas{% endblock%}
 {% block "content" %}
-    <div class="content-section">
+<div class="content-section">
     <form method="POST">
+        {% load crispy_forms_tags %}
         {% csrf_token %}
         <fieldset class="form-group">
-            <legend class="border-bottom mb-4">Ištrinti knygą</legend>
-            <h2>Ar tikrai norite ištrinti knygą {{ object.uuid }}?</h2>
+        <legend class="border-bottom mb-4">Ištrinti egzempliorių</legend>
+            <h2>Ar tikrai norite ištrinti knygos egzempliorių {{ instance.uuid }}?</h2>
         </fieldset>
         <div class="form-group">
             <button class="btn btn-outline-danger" type="submit">Taip, ištrinti</button>
-            <a class="btn btn-outline-secondary" href="{% url 'my-book' object.id %}">Atšaukti</a>
+            <a class="btn btn-outline-secondary" href="{% url 'instances' %}">Atšaukti</a>
         </div>
     </form>
-    </div>
+</div>
 {% endblock %}
 ```
 
-Įdedame trynimo nuorodą į failą user_book.html:
+Įdedame trynimo nuorodą į failą instances.html:
 ```html
-        <li><strong>Gražinimo terminas:</strong> {{object.due_back}}</li>
-            {% if object.reader == user %}
-            <div>
-                <a class="btn btn-secondary btn-sm mt-1 mb-1" href="{% url 'my-book-update' object.id %}">Redaguoti</a>
-                <a class="btn btn-danger btn-sm mt-1 mb-1" href="{% url 'my-book-delete' object.id %}">Ištrinti</a>
-            </div>
-            {% endif %}
+{% extends "base.html" %}
+
+{% block "title" %}Mano Knygos{% endblock%}
+
+{% block "content" %}
+
+<a class="btn btn-secondary btn-sm mt-1 mb-1" href="{% url 'instance_new' %}">Naujas egzempliorius</a>
+<br>
+<br>
+<h1>Egzemplioriai:</h1>
+{% for instance in instances %}
+<p><a href="{% url 'instance' instance.pk %}">{{ instance.book }}</a> - {{ instance.uuid }}<span class="{% if instance.is_overdue %}text-danger{% endif %}"> ({{ instance.due_back }},
+    {{ instance.get_status_display }})</span></p>
+{% if instance.reader == user %}
+<div>
+    <a class="btn btn-secondary btn-sm mt-1 mb-1" href="{% url 'instance_update' instance.id %}">Redaguoti</a>
+    <a class="btn btn-danger btn-sm mt-1 mb-1" href="{% url 'instance_delete' instance.id %}">Ištrinti</a>
+</div>
+{% endif %}
+<hr>
+
+{% endfor %}
+{% endblock %}
 ```
 
 ## Kaip padaryti patogesnį datos/laiko įvedimą (datepicker)
