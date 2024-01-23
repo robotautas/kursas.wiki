@@ -32,7 +32,6 @@ Galiausiai sukuriame naują profile.html:
 {% block "title" %}Vartotojo profilis{% endblock %}
 
 {% block "content" %}
-{% load crispy_forms_tags %}
 <div class="content-section">
     <div class="media">
         <img class="rounded-circle account-img" src="{{ user.profile.photo.url }}">
