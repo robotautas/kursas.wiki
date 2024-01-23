@@ -57,16 +57,14 @@ Sukuriame html. Jei objekto pavadinimas nenurodytas, jo laukus pasiekiame per ob
 ```html
 {% extends "base.html" %}
 
-{% block "title" %}Mano Knyga{% endblock%}
+{% block "title" %}Egzempliorius{% endblock%}
 
 {% block "content" %}
-
-<h1>Paimta knyga:</h1>
-<p>{{ instance.book }} - {{ instance.uuid }}<span class="{% if instance.is_overdue %}text-danger{% endif %}"> ({{ instance.due_back }},
-    {{ instance.get_status_display }})</span></p>
-<img class="rounded-circle" src="{{ instance.reader.profile.photo.url }}">
-<p>{{ instance.reader.username }}</p>
-<hr>
+<h1>Knygos egzempliorius {{ instance.uuid }}</h1>
+<p><strong>Knyga: </strong>{{ instance.book }}</p>
+<p><strong>Būsena: </strong>{{ instance.get_status_display }}</p>
+<p><strong>Paimta iki: </strong>{{ instance.due_back }}</p>
+<p><strong>Paėmė: </strong><img class="rounded-circle" style="width: 30px" src="{{ instance.reader.profile.photo.url }}"> {{ instance.reader }}</p>
 {% endblock %}
 ```
 
