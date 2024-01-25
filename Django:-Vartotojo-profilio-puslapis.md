@@ -33,13 +33,11 @@ Galiausiai sukuriame naują profile.html:
 
 {% block "content" %}
 <div class="content-section">
-    <div class="media">
-        <img class="rounded-circle account-img" src="{{ user.profile.photo.url }}">
-        <h2 class="account-heading">{{ user.username }}</h2>
-        <p class="text-secondary">{{ user.email }}</p>
-        <p class="text-secondary">Vardas: {{ user.first_name }}</p>
-        <p class="text-secondary">Pavardė: {{ user.last_name }}</p>
-    </div>
+      <img class="rounded-circle account-img" src="{{ user.profile.photo.url }}">
+      <h2 class="account-heading">{{ user.username }}</h2>
+      <p class="text-secondary">{{ user.email }}</p>
+      <p class="text-secondary">Vardas: {{ user.first_name }}</p>
+      <p class="text-secondary">Pavardė: {{ user.last_name }}</p>
       <!-- FORM HERE -->
     </div>
 </div>
@@ -278,13 +276,11 @@ Atnaujiname puslapį profile.html:
 {% block "content" %}
 {% load crispy_forms_tags %}
 <div class="content-section">
-    <div class="media">
-        <img class="rounded-circle account-img" src="{{ user.profile.photo.url }}">
-        <h2 class="account-heading">{{ user.username }}</h2>
-        <p class="text-secondary">{{ user.email }}</p>
-        <p class="text-secondary">Vardas: {{ user.first_name }}</p>
-        <p class="text-secondary">Pavardė: {{ user.last_name }}</p>
-    </div>
+    <img class="rounded-circle account-img" src="{{ user.profile.photo.url }}">
+    <h2 class="account-heading">{{ user.username }}</h2>
+    <p class="text-secondary">{{ user.email }}</p>
+    <p class="text-secondary">Vardas: {{ user.first_name }}</p>
+    <p class="text-secondary">Pavardė: {{ user.last_name }}</p>
     <form method="POST" enctype="multipart/form-data">
         {% csrf_token %}
         <fieldset>
