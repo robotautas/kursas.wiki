@@ -274,7 +274,6 @@ Atnaujiname puslapį profile.html:
 {% block "title" %}Vartotojo profilis{% endblock %}
 
 {% block "content" %}
-{% load crispy_forms_tags %}
 <div class="content-section">
     <img class="rounded-circle account-img" src="{{ user.profile.photo.url }}">
     <h2 class="account-heading">{{ user.username }}</h2>
@@ -282,6 +281,7 @@ Atnaujiname puslapį profile.html:
     <p class="text-secondary">Vardas: {{ user.first_name }}</p>
     <p class="text-secondary">Pavardė: {{ user.last_name }}</p>
     <form method="POST" enctype="multipart/form-data">
+        {% load crispy_forms_tags %}
         {% csrf_token %}
         <fieldset>
             <legend class="border-bottom mb-4">Profilio info</legend>
