@@ -80,6 +80,7 @@
 **Web Scraping (Beautiful Soup)**
 
 * [BS](https://github.com/robotautas/kursas/wiki/Beautiful-Soup)
+* [Web Scraping pavyzdžiai](https://github.com/DonatasNoreika/python1lygis/wiki/Informacijos-traukimas-i%C5%A1-interneto-(WEB-SCRAPING))
 * [Užduotys](https://github.com/robotautas/kursas/wiki/Beautiful-Soup-U%C5%BEduotys)
 * [Atsakymai](https://github.com/robotautas/kursas/wiki/Beautiful-Soup-Atsakymai)
 
