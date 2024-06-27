@@ -1,6 +1,30 @@
 ```python
 import json
 
+with open("uzduotis.json", 'r') as file:
+    data = json.load(file)
+
+colors_list = []
+for color in data['colors']:
+    color_item = {
+        "color": color['color'],
+        "rgb": ", ".join(map(str, color['code']['rgba'][:-1])),
+        "hex": color['code']['hex'],
+    }
+    colors_list.append(color_item)
+
+colors = {"colors": colors_list}
+print(colors)
+
+with open("uzduotis_atlikta.json", 'w') as file:
+    json.dump(colors, file)
+```
+
+## Alternatyva:
+
+```python
+import json
+
 with open('uzduotis.json', 'r') as f:
     data = json.load(f)
 
