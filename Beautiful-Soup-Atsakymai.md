@@ -62,6 +62,86 @@ for i in range(len(first_parts)):
     print(first_parts[i], ":", second_parts[i])
 ```
 # 2
+## Scraping dalis:
+```python
+
+import requests
+from bs4 import BeautifulSoup
+import pickle
+
+quotes = []
+
+url = "https://quotes.toscrape.com/"
+
+page = 1
+
+while True:
+    r = requests.get(f"{url}page/{page}/")
+    page += 1
+    soup = BeautifulSoup(r.text, 'html.parser')
+
+
+    blocks = soup.find_all(class_="quote")
+
+    if len(blocks) < 1:
+        break
+
+    for block in blocks:
+        quote = block.find(class_="text").get_text().strip()
+        author = block.find(class_="author").get_text().strip()
+        author_href = block.find("a")['href']
+
+        author_r = requests.get(url + author_href)
+        author_soup = BeautifulSoup(author_r.text, 'html.parser')
+        author_born = author_soup.find(class_="author-details").p.get_text().strip()
+        quote_dict = {
+            "quote": quote,
+            "author": author,
+            "author_born": author_born,
+        }
+        quotes.append(quote_dict)
+        print(quote)
+        print(author)
+        print(author_born)
+        print("--------------------------------------------------------")
+
+print(quotes)
+with open("quotes.pkl", 'wb') as file:
+    pickle.dump(quotes, file)
+```
+## Žaidimo dalis:
+```python
+import pickle
+from random import choice
+
+while True:
+    with open("quotes.pkl", 'rb') as file:
+        quote = choice(pickle.load(file))
+
+    print(quote['quote'])
+    answer1 = input("Quess the author: ")
+    if answer1 == quote["author"]:
+        print(f"Correct! Answer is {quote['author']}")
+    else:
+        print(" ".join(word[0] + "." for word in quote['author'].split()))
+        answer2 = input("Quess the author: ")
+        if answer2 == quote["author"]:
+            print(f"Correct! Answer is {quote['author']}")
+        else:
+            print(quote['author_born'])
+            answer3 = input("Quess the author: ")
+            if answer3 == quote["author"]:
+                print(f"Correct! Answer is {quote['author']}")
+            else:
+                print(f"Wrong! Answer is {quote['author']}")
+
+    if_continue = input("Continue? y/n: ")
+    if if_continue == "n":
+        break
+
+```
+
+## Alternatyva:
 ```python
 import requests
 from bs4 import BeautifulSoup
