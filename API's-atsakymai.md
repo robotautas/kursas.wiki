@@ -6,6 +6,32 @@ import requests
 
 url = 'https://api.frankfurter.app/'
 
+
+def get_rate(base, to):
+    payload = {
+        "from": base,
+        "to": to,
+    }
+    r = requests.get(f"{url}/latest", params=payload)
+    result_dict = r.json()
+    try:
+        print(f"{base}-{to}:\t{result_dict['rates'][to]}")
+    except:
+        r = requests.get(f'{url}/currencies')
+        currencies_dict = r.json()
+        print(f"Wrong currency. Currencies: {", ".join(currencies_dict.keys())}")
+
+
+get_rate('EUR', 'GBP')
+get_rate('ZZZ', 'GBP')
+```
+
+## Alternatyva:
+```python
+import requests
+
+url = 'https://api.frankfurter.app/'
+
 def get_currency_list():
     r = requests.get(f'{url}currencies')
     dictionary = r.json()
