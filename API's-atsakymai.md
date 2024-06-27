@@ -80,6 +80,44 @@ get_recipes('salmon')
 
 
 # 3
+
+```python
+import requests
+
+url = 'https://api.frankfurter.app/'
+
+def dict_converter(dict_to_convert, to):
+    original = dict_to_convert["rates"]
+    converted = {original[date][to]: date for date in original}
+    return converted
+
+def get_rate(base, to, start_date, end_date):
+    payload = {
+        "from": base,
+        "to": to,
+    }
+    r = requests.get(f"{url}/{start_date}..{end_date}", params=payload)
+    result_dict = r.json()
+    try:
+        converted = dict_converter(result_dict, to)
+        max_rate = max(converted)
+        min_rate = min(converted)
+        print(f'''
+            Valiutų poroje {base}-{to}, periode nuo {start_date} iki {end_date}:
+            Žemiausias kursas buvo {converted[min_rate]} - {min_rate}
+            Aukščiausias kursas buvo {converted[max_rate]} - {max_rate}
+            ''')
+    except:
+        r = requests.get(f'{url}/currencies')
+        currencies_dict = r.json()
+        print(f"Wrong currency. Currencies: {", ".join(currencies_dict.keys())}")
+
+
+get_rate('EUR', 'GBP', "2024-01-01", "2024-02-01")
+get_rate('ZZZ', 'GBP', "2024-01-01", "2024-02-01")
+```
+
+## Alternatyva:
 ```python
 import requests
 import json
