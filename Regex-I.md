@@ -6,6 +6,12 @@ užduotims vykdyti.
 [pythex.org](https://pythex.org/) - svetainė, kurioje galima praktikuotis, tikrinti savo regex šablonus. Pvz. įvedus vieną raidę a, regex
 išgaudo visas raides tikrinamame tekste.
 
+Testinis tekstas:
+
+```
+Tarptautinės oro transporto asociacijos statistika rodo, kad vis daugėja incidentų, susijusių su nepaklusniais lėktuvo keleiviais. Naujausi turimi duomenys (2017 m.) rodo, kad nutinka vidutiniškai po vieną tokį įvykį per 1 053 skrydžius. 2016 metų duomenys pranešė apie vieną įvykį per 1 344 skrydžius.
+```
+
 ![a](https://github.com/robotautas/kursas/blob/master/RegEx/01a.png)
 
 įvedus žodį rodo, surandami visi žodžiai 'rodo':
