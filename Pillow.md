@@ -71,10 +71,10 @@ Padaro iškarpą pagal nurodytas koordinates. Koordinačių sistemos pradžia (0
 from PIL import Image
 
 im = Image.open("dog.jpg")
-im.transpose(Image.FLIP_TOP_BOTTOM).show()
+im.transpose(Image.Transpose.FLIP_TOP_BOTTOM).show()
 ```
 
-Transformuoja paveikslėlį pagal nurodytą parametrą. Galimi parametrai - Image.FLIP_LEFT_RIGHT, Image.FLIP_TOP_BOTTOM, Image.ROTATE_90, Image.ROTATE_180,Image.ROTATE_270, Image.TRANSPOSE
+Transformuoja paveikslėlį pagal nurodytą parametrą. Galimi parametrai - Image.Transpose.FLIP_LEFT_RIGHT, Image.Transpose.FLIP_TOP_BOTTOM, Image.Transpose.ROTATE_90, Image.Transpose.ROTATE_180,Image.Transpose.ROTATE_270, Image.Transpose.TRANSPOSE
 
 ![](https://github.com/robotautas/kursas/blob/master/PIL/MDs/apverstas.png)
 
