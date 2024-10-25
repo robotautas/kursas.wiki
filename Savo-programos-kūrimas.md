@@ -28,7 +28,7 @@ Pristatymo metu dėstytojas, dalyvaujantys CodeAcademy darbuotojai, kolegos stud
 * **Aktualumas**. 
 Programa turi būti kažkuo naudinga sau ir/arba kitiems žmonėms. Jei nenaudinga niekam, tada negerai :)
 * **Išbaigtumas**. 
-Viskas, kas programoje numatyta, turi būti įgyvendinta ir veikti be klaidų. Kita vertus, jei dalis funkcionalumo įgyvendimo (pvz. dėl laiko stokos) buvo atidėtas - viskas gerai.
+Viskas, kas programoje numatyta, turi būti įgyvendinta ir veikti be klaidų. Kita vertus, jei dalis funkcionalumo įgyvendinimo (pvz. dėl laiko stokos) buvo atidėtas - viskas gerai.
 * **Kodo kokybė**.
 Pristatymo metu prašoma šiek tiek pademonstruoti kodo. Jei ten betvarkė, sudėtinga suprasti kas kur, įvertinimas gali būti sumažintas.
 * **Technologijų panaudojimas**
