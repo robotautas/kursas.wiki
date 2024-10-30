@@ -10,11 +10,6 @@ get_rate('ZZZ', 'GBP')
 # ['AUD', 'BGN', 'BRL', 'CAD', 'CHF', 'CNY', 'CZK', 'DKK', 'EUR', 'GBP', 'HKD', 'HRK', 'HUF', 'IDR', 'ILS', 'INR', 'ISK', 'JPY', 'KRW', 'MXN', 'MYR', 'NOK', 'NZD', 'PHP', 'PLN', 'RON', 'RUB', 'SEK', 'SGD', 'THB', 'TRY', 'USD', 'ZAR']
 ```
 # 2
-Sukurkite programą, kuri ieškotų receptų pagal parametruose pateiktą reikšmę ir išsaugotų rezultatą 
-<paieškos žodis>.html faile. Paskui atidarytų tą failą naršyklėje (*import webbrowser*). Naudokite šį 
-[resursą](http://www.recipepuppy.com/about/api/). Rezultatas turėtų atrodyti maždaug [taip:](https://github.com/robotautas/kursas/blob/master/requests/salmon.png)
-
-# 3
 Naudodami tą pačią Frankfurter API (kaip ir pirmoje užduotyje), sukurkite programą, kuri pagal parametruose pateiktas valiutų poras, 
 periodo pradžios ir pabaigos datą surastų dienas kai kursas buvo aukščiausias ir kai kursas buvo žemiausias
 Maždaug taip:
