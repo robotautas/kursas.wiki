@@ -17,14 +17,14 @@ Iš šio teksto atspausdinkite datų sąrašą.
 ### #3 
 Atspausdinkite tą patį teksta taip:
 
-```python
-# 1.
-# Event: Workshop & Tutorial proposals due
+```
+1.
+Event: Workshop & Tutorial proposals due
 # Date: November 21, 2019
 
-# 2.
-# Event: Notification of acceptance
-# Date: December 1, 2019
+2.
+Event: Notification of acceptance
+Date: December 1, 2019
 
 # ir t.t.
 ```
