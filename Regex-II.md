@@ -199,6 +199,16 @@ print(res)
 
 atkreipkite dėmesį, šiame pavyzdyje panaudojome dvi vėliavėles - jas tarpusavyje kombinuoti leidžia '|' simbolis.
 
+re.UNICODE:
+
+```python
+tekstas = 'Kęstutis Žukauskas +370 622 01234'
+pattern = re.compile(r"\b[A-Ž][a-ž]+\s[A-Ž][a-ž]+\b", re.UNICODE)
+res = pattern.findall(tekstas)
+print(res)
+
+```
+
 Apie regex reikėtų žinoti , kad:
 
 * Nebūna 100% veikiančių regex užklausų, arba jos būna pernelyg ilgos ir visiškai neįskaitomos. Pvz. susiraskite oficialią regex užklausą e-mail adresams:)
