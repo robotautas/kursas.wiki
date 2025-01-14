@@ -20,13 +20,13 @@ Atspausdinkite tą patį teksta taip:
 ```
 1.
 Event: Workshop & Tutorial proposals due
-# Date: November 21, 2019
+Date: November 21, 2019
 
 2.
 Event: Notification of acceptance
 Date: December 1, 2019
 
-# ir t.t.
+ir t.t.
 ```
 
 ### #4 
