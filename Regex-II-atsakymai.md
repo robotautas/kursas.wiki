@@ -59,9 +59,12 @@ def censorhip(text, *args):
 ```
 #5
 ```python
-file = open('most_visited.html', 'r')
-html = file.read()
-domain_regex = re.compile(r'\w+\.\w+\.?\w*')
-extracted_domains = domain_regex.findall(html)
+import re
+
+with open("index.html", 'r') as file:
+    text = file.read()
+
+domain_pattern = re.compile(r"[\w-]+\.\w+\.?\w*")
+extracted_domains = domain_pattern.findall(text)
 print(extracted_domains)
 ```
