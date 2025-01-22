@@ -12,12 +12,16 @@ def args_limited(func):
 ```
 2
 ```python
-def string_args_only(fn):
+def strings_only(func):
     def wrapper(*args, **kwargs):
-        for i in args:
-            if type(i) != str:
+        for arg in args:
+            if not type(arg) is str:
                 return "All args must be of type string!"
-        return fn(*args, **kwargs)
+        for kwarg in kwargs.values():
+            if not type(kwarg) is str:
+                return "All kwargs must be of type string!"
+        return func(*args, **kwargs)
+
     return wrapper
 ```
 
