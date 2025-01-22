@@ -2,11 +2,12 @@ Dekoratorių užduočių atsakymai:
 
 1
 ```python
-def args_limiter(fn):
+def args_limited(func):
     def wrapper(*args, **kwargs):
-        if len(args) > 2:
-            return "Too many arguments!"
-        return fn(*args, **kwargs)
+        if (len(args) + len(kwargs)) > 2:
+            return "Too many arguments"
+        return func(*args, **kwargs)
+
     return wrapper
 ```
 2
