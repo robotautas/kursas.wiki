@@ -3,11 +3,8 @@
 Tikslas – savarankiškai sukurti norimą programą, kuri kurso pabaigoje būtų visiems pristatyta. **Svarbiausia – kad programa patiems būtų įdomi ir aktuali :)**
 
 ## Ką galima suprogramuoti:
-* Programą (svetainę) su Flask karkasu. 
-* Programą (verslo valdymo) su Odoo karkasu.
-* Programą (svetainę) su Django karkasu.
+* Programą (svetainę) su Django karkasu. Arba Flask, Odoo, Fast Api.
 * REST API programą (pvz. su klientu) su bet kuriuo iš anksčiau aprašytų karkasų.
-* Žaidimą (pvz. su PyGame, Kivy)
 * Duomenų ištraukimo ir/ar apdorojimo, analizės programą (panaudojant Numpy, Pandas, API, Web Scraping, Machine Learning, Matplotlib, Seaborn). Dar geriau, jei tie duomenys bus atvaizduojami svetainėje (pvz. panaudojant vieną iš išmoktų karkasų).
 
 Programoje rekomenduojama naudoti šiame kurse išmoktą medžiagą (bent dalis). Bet gali būti panaudota ir tai, ko nesimokėme.
