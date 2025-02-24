@@ -51,7 +51,7 @@ from .models import Author, Genre, Book, BookInstance, BookReview, Profile
 admin.site.register(Profile)
 ```
 
-Įdedame naują nuorodą į meniu, paveikslėlio ir vartotojo vardo tage, faile base.html:
+Įdedame naują nuorodą (href="{% url 'profile' %}") į meniu, paveikslėlio ir vartotojo vardo tage, faile base.html:
 ```html
 <nav class="navbar navbar-expand-sm bg-dark navbar-dark">
     <div class="container-fluid">
