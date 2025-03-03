@@ -126,7 +126,7 @@ print(new_json)
 
 .dump() leidžia įrašyti python žodyną į failą:
 ```python
-with open('example2.json', 'w') as file:
+with open('example.json', 'w') as file:
     json.dump(data, file, indent=2, sort_keys=True)
 ```
 *sort_keys* išrūšiuoja atributus (keys) pagal abėcelę
