@@ -329,9 +329,11 @@ Dabar galime vartotojo nuotraukas atvaizduoti ir puslapiuose, kurie turi ryšį 
 ```html
 <p><strong>Komentarai:</strong></p>
 {% for review in book.reviews.all %}
-<img class="rounded-circle account-img" style="width: 30px" src="{{ review.reviewer.profile.photo.url }}"><br/>
+<p>
+<img class="rounded-circle account-img" style="width: 30px" src="{{ review.reviewer.profile.photo.url }}">
 <strong>{{ review.reviewer }}</strong>, <em>{{ review.date_created }}</em>
-<p>{{ review.content }}</p>
+{{ review.content }}
+</p>
 <hr>
 {% endfor %}
 ```
