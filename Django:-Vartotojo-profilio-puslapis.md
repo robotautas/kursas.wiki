@@ -253,10 +253,7 @@ def profile(request):
         u_form = UserUpdateForm(request.POST, instance=request.user)
         p_form = ProfileUpdateForm(request.POST, request.FILES, instance=request.user.profile)
         new_email = request.POST['email']
-        if new_email == "":
-            messages.error(request, f'El. paštas negali būti tuščias!')
-            return redirect('profile')
-        if request.user.email != new_email and User.objects.filter(email=new_email).exists():
+        if new_email and request.user.email != new_email and User.objects.filter(email=new_email).exists():
             messages.error(request, f'Vartotojas su el. paštu {new_email} jau užregistruotas!')
             return redirect('profile')
         if u_form.is_valid() and p_form.is_valid():
