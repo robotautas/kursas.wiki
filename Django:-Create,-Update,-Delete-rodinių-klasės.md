@@ -286,14 +286,11 @@ forms.py faile, nauja forma ir papildoma klasė:
 ```python
 from .models import BookReview, Profilis, BookInstance
 
-class DateInput(forms.DateInput):
-    input_type = 'date'
-
 class UserBookCreateForm(forms.ModelForm):
     class Meta:
         model = BookInstance
         fields = ['book', 'reader', 'due_back']
-        widgets = {'reader': forms.HiddenInput(), 'due_back': DateInput()}
+        widgets = {'reader': forms.HiddenInput(), 'due_back': forms.DateInput(attrs={'type': 'date'})}
 ```
 
 Dėmesio: jei lauke norite nustatyti DateTime lauką, tai yra ir datą ir laiką, DateInput klasėje input_type reikšmę pakeiskite iš 'date' į "datetime-local".
