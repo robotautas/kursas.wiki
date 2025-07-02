@@ -8,3 +8,5 @@ Modelis Uzduotis turi turėti šiuos laukus:
 * Užduoties tekstas.
 * Vartotojas (ryšys su User).
 * Sukūrimo data ir laikas (automatiškai nustatomi).
+
+Atlikę šiuos bazinius reikalavimus, galite tobulinti ir plėsti šią programą pagal savo norus ;)
