@@ -18,4 +18,4 @@ Galimas darbų planas:
 4. Užduočių trynimo/redagavimo įgyvendinimas.
 5. Vartotojo prisujungimo/atsijungimo įgyvendinimas.
 6. Padaryti, kad prisijungusiam vartotojui būtų matomi tik jo užduotys.
-7. Padaryti, kad prisijungęs vartotojas galėtų trinti/redaguoti tik savo užduotis.
+7. Padaryti, kad prisijungęs vartotojas galėtų kurti/trinti/redaguoti tik savo užduotis.
