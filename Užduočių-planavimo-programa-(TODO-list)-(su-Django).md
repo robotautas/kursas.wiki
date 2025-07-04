@@ -5,7 +5,7 @@ Padaryti programą su Django, kuri leistų prisijungusiam vartotojui (per fronte
 4. Ištrinti savo užduotis.
 
 Modelis Uzduotis (arba Task) turi turėti šiuos laukus:
-* Užduoties tekstas (title ir/arba content).
+* Užduoties tekstas (name ir/arba content).
 * Vartotojas (ryšys su User).
 * Sukūrimo data ir laikas (automatiškai nustatomi).
 
