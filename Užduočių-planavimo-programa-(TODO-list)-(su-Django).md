@@ -16,6 +16,6 @@ Galimas darbų planas:
 2. Modelio (-ių) aprašymas (registravimas admin puslapyje, išbandymas).
 3. Užduočių atvaizdavimo puslapio sukūrimas.
 4. Užduočių trynimo/redagavimo įgyvendinimas.
-5. Vartotojo prisujungimo/atsijungimo įgyvendinimas.
+5. Vartotojo prisijungimo/atsijungimo įgyvendinimas.
 6. Padaryti, kad prisijungusiam vartotojui būtų matomi tik jo užduotys.
 7. Padaryti, kad prisijungęs vartotojas galėtų kurti/trinti/redaguoti tik savo užduotis.
