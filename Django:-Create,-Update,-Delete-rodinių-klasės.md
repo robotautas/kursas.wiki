@@ -269,7 +269,7 @@ Sukuriame html, faile user_book_delete.html:
 {% endblock %}
 ```
 
-Įdedame trinimo nuorodą į failą prie redagavimo mygtuko instance.html:
+Įdedame trinimo nuorodą prie redagavimo mygtuko į failą instance.html:
 ```html
 <div>
     <a class="btn btn-secondary btn-sm mt-1 mb-1" href="{% url 'instance_update' instance.pk %}">Redaguoti</a>
