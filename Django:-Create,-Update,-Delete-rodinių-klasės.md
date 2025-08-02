@@ -6,21 +6,24 @@ Tam vartotojui pridėsime papildomą lauką is_employee, kuris nurodys kad šis 
 
 ## ListView klasė
 
-ListView jau žinome. Jį papildome įtraukdami paveldimą UserPassesMixin klasę. Ji leidžia praleisti tik tuo atve:
+ListView jau žinome. Jį papildome įtraukdami paveldimą UserPassesMixin klasę. Ji į rodinį praleisti tik tuo atveju, jei vartotojas atitinka tam tikrus reikalavimus (tam skirtas test_func metodas, kurį reikia perrašyti, grąžina True):
 
 ```python
 from django.views import generic
-from django.contrib.auth.mixins import LoginRequiredMixin
+from django.contrib.auth.mixins import LoginRequiredMixin, UserPassesTestMixin
 
-class BookInstanceListView(LoginRequiredMixin, generic.ListView):
+class BookInstanceDetailView(LoginRequiredMixin, UserPassesTestMixin, generic.DetailView):
     model = BookInstance
-    context_object_name = "instances"
-    template_name = 'instances.html'
+    context_object_name = "instance"
+    template_name = "instance.html"
+
+    def test_func(self):
+        return self.request.user.profile.is_employee
 ```
 
 Sukuriame path, faile library/urls:
 ```python
-    path('instances/', views.BookInstanceListView.as_view(), name='instances'),
+    path("instances/", views.BookInstanceListView.as_view(), name="instances"),
 ```
 
 Sukuriame html, faile instances.html:
@@ -29,14 +32,15 @@ Sukuriame html, faile instances.html:
 {% extends "base.html" %}
 {% block "title" %}Knygų egzemplioriai{% endblock%}
 {% block "content" %}
-
-<h1>Egzemplioriai:</h1>
+<a class="btn btn-secondary btn-sm mt-1 mb-1" href="{% url 'instance_create' %}">Naujas egzempliorius</a>
 {% for instance in instances %}
-<p><a href="{% url 'instance' instance.pk %}">{{ instance.book }}</a> - {{ instance.uuid }}<span class="{% if instance.is_overdue %}text-danger{% endif %}"> ({{ instance.due_back }},
-    {{ instance.get_status_display }})</span></p>
-<hr>
-{% endfor %}
-{% endblock %}
+<a href="{% url 'instance' instance.pk %}">
+    <p>{{ instance.book }} - {{ instance.uuid }}
+        <span class="{% if instance.is_overdue %}text-danger{% endif %}">({{ instance.due_back }}, {{ instance.get_status_display }})</span>
+    </p>
+</a>
+{% endfor%}
+{% endblock%}
 ```
 
 ## DetailView klasė
