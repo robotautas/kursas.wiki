@@ -221,6 +221,13 @@ ARBA:
         return reverse("order", kwargs={"pk": self.get_object().order.pk})
 ```
 
+ARBA:
+
+```python
+    def get_success_url(self):
+        return reverse("order", kwargs={"pk": self.get_object().pk})
+```
+
 ## DeleteView klasė
 ```python
 from django.views import generic
