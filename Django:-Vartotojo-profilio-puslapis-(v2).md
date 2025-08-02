@@ -228,11 +228,10 @@ Dabar galime vartotojo nuotraukas atvaizduoti ir puslapiuose, kurie turi ryšį 
 
  ## Užduotis
 Tęsti kurti Django užduotį – [Autoservisas](https://github.com/robotautas/kursas/wiki/Django-u%C5%BEduotis:-Autoservisas):
-* Sukurti naują su vartotoju susietą profilio modelį su nuotraukos lauku, įdėti jį į admin ir išbandyti.
-* Padaryti naują profilio puslapį, kuriame būtų atvaizduojamas profilio vardas, el. pašto adresas ir nuotrauka. Jei nuotrauka neprisegta, būtų rodoma default nuotrauka (ją reikia įdėti į media katalogą).
-* Padaryti, kad sukūrus vartotoją, būtų automatiškai sukurtas ir jo profilis.
-* Padaryti, kad profilio puslapyje būtų galima redaguoti vartotojo informaciją, pakeisti nuotrauką.
-* Padaryti, kad prisegta profilio nuotrauka būtų automatiškai sumažinama iki norimo dydžio (pagal dizainą).
+* Papildyti Django vartotojo modelį photo lauku (per Abstract User).
+* Sukurti naują profilio puslapį, kuriame galima redaguoti vartotojo informaciją (el. paštą, vardą, pavardę), pakeisti nuotrauką.
+* Padaryti, kad prisegta profilio nuotrauka būtų automatiškai sumažinama iki norimo dydžio ir būtų kvadratinė (pagal dizainą).
+* Padaryti, kad vartotojo nuotrauka būtų matoma profilio puslapyje.
 * Padaryti, kad vartotojo nuotrauka būtų matoma prie kiekvieno užsakymo ir vartotojo komentarų.
 
 
