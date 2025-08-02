@@ -277,67 +277,6 @@ Sukuriame html, faile user_book_delete.html:
 </div>
 ```
 
-## Kaip padaryti patogesnį datos/laiko įvedimą (datepicker)
-
-models.py faile, modelyje turi būti DateField (arba DateTimeField?):
-```python
-class BookInstance(models.Model):
-    uuid = models.UUIDField(default=uuid.uuid4)
-    book = models.ForeignKey(to="Book", verbose_name="Knyga", on_delete=models.CASCADE, related_name="instances")
-    due_back = models.DateField(verbose_name="Bus prieinama", null=True, blank=True)
-    reader = models.ForeignKey(to=User, on_delete=models.SET_NULL, null=True, blank=True)
-```
-
-view.py faile, CreateView klasėje:
-```python
-class BookInstanceCreateView(LoginRequiredMixin, generic.CreateView):
-    model = BookInstance
-    # fields = ['book', 'due_back']
-    success_url = "/library/instances/"
-    template_name = 'instance_form.html'
-    form_class = InstanceForm
-
-    def form_valid(self, form):
-        form.instance.reader = self.request.user
-        return super().form_valid(form)
-```
-
-forms.py faile, nauja forma ir papildoma klasė:
-```python
-from .models import BookReview, Profilis, BookInstance
-
-class UserBookCreateForm(forms.ModelForm):
-    class Meta:
-        model = BookInstance
-        fields = ['book', 'reader', 'due_back']
-        widgets = {'reader': forms.HiddenInput(), 'due_back': forms.DateInput(attrs={'type': 'date'})}
-```
-
-Dėmesio: jei lauke norite nustatyti DateTime lauką, tai yra ir datą ir laiką, DateInput klasėje input_type reikšmę pakeiskite iš 'date' į "datetime-local".
-
-instance_form.html faile:
-
-```html
-{% extends "base.html" %}
-{% block "title" %}Egzemplioriaus kūrimas/redagavimas{% endblock%}
-
-{% block "content" %}
-<div class="content-section">
-    <form method="POST">
-    {% csrf_token %}
-    {% load crispy_forms_tags %}
-        <legend class="border-bottom mb-4">Knygos Egzemplioriaus kūrimas/redagavimas</legend>
-        {{ form|crispy }}
-        <div class="form-group">
-            <button class="btn btn-outline-info" type="submit">Išsaugoti</button>
-        </div>
-    </form>
-</div>
-{% endblock %}
-```
-
-[Šio patarimo nuoroda](https://webpedia.net/how-to-use-datepicker-in-django)
-
  ## Užduotis
 Tęsti kurti Django užduotį – [Autoservisas](https://github.com/robotautas/kursas/wiki/Django-u%C5%BEduotis:-Autoservisas):
 * Jei reikia, perdaryti vartotojo užsakymų puslapius į ListView ir DetailView klases.
