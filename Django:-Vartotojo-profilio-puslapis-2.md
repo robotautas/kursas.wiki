@@ -1,6 +1,8 @@
 # Sukuriame Profilio 
 
-## Crispy leidžia pritaikyti Bootstrap dizainą automatinėms formoms.
+## Crispy Formos
+
+Crispy leidžia pritaikyti Bootstrap dizainą automatinėms Django formoms.
 
 Jei dirbame su **Bootstrap4** (tai galima pasižiūrėti base.html failo viršuje):
 
