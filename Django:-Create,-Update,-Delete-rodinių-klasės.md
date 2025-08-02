@@ -186,6 +186,21 @@ Sukuriame path, faile library/urls:
 {% endblock %}
 ```
 
+PAPILDOMAI:
+Jei reikėtų grįžti į to paties objekto DetailView, tuomet į views.py rodinį reikėtų įdėti:
+
+```python
+    def get_success_url(self):
+        return reverse("order", kwargs={"pk": self.kwargs['pk']})
+```
+
+ARBA:
+
+```python
+    def get_success_url(self):
+        return reverse("order", kwargs={"pk": self.get_object().order.pk})
+```
+
 ## DeleteView klasė
 ```python
 from django.views import generic
