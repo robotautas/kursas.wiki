@@ -224,74 +224,57 @@ ARBA:
 ```
 
 ## DeleteView klasė
-```python
-from django.views import generic
-from django.contrib.auth.mixins import LoginRequiredMixin
-from django.contrib.auth.mixins import UserPassesTestMixin
+Galiausiai padarome, kad darbuotojas (ne per admin) galėtų ištrinti knygos egzempliorių.
 
+Naujas views'as views.py:
+```python
 class BookInstanceDeleteView(LoginRequiredMixin, UserPassesTestMixin, generic.DeleteView):
     model = BookInstance
-    success_url = "/library/instances/"
+    template_name = "instance_delete.html"
     context_object_name = "instance"
-    template_name = 'instance_delete.html'
+    success_url = "/library/instances/"
 
     def test_func(self):
-        instance = self.get_object()
-        return instance.reader == self.request.user
+        return self.request.user.profile.is_employee
+
+    def form_valid(self, form):
+        messages.success(self.request, _("Book Instance deleted"))
+        return super().form_valid(form)
 ```
 
 Sukuriame path, faile library/urls:
 ```python
-    path('instances/<int:pk>/delete', views.BookInstanceDeleteView.as_view(), name='instance_delete'),
+    path("instances/<int:pk>/delete", views.BookInstanceDeleteView.as_view(), name="instance_delete"),
 ```
 
 Sukuriame html, faile user_book_delete.html:
 ```html
 {% extends "base.html" %}
-{% block "title" %}Egzemplioriaus trynimas{% endblock%}
+{% block "title" %}Egzemplioriaus trynimas{% endblock %}
 {% block "content" %}
 <div class="content-section">
     <form method="POST">
-        {% load crispy_forms_tags %}
         {% csrf_token %}
+        {% load crispy_forms_tags %}
         <fieldset class="form-group">
-        <legend class="border-bottom mb-4">Ištrinti egzempliorių</legend>
-            <h2>Ar tikrai norite ištrinti knygos egzempliorių {{ instance.uuid }}?</h2>
+            <legend class="border-bottom mb-4">Ištrinti egzempliorių</legend>
+            <h2>Ar tikrai norite ištrinti knygos egzempliorių {{ instance.uuid }} ("{{ instance.book.title }}")?</h2>
+            <div class="form-group">
+                <button class="btn btn-outline-danger" type="submit">Taip, ištrinti</button>
+                <a class="btn btn-outline-secondary" href="{% url 'instance' instance.pk %}">Atšaukti</a>
+            </div>
         </fieldset>
-        <div class="form-group">
-            <button class="btn btn-outline-danger" type="submit">Taip, ištrinti</button>
-            <a class="btn btn-outline-secondary" href="{% url 'instances' %}">Atšaukti</a>
-        </div>
     </form>
 </div>
 {% endblock %}
 ```
 
-Įdedame trynimo nuorodą į failą instances.html:
+Įdedame trinimo nuorodą į failą prie redagavimo mygtuko instance.html:
 ```html
-{% extends "base.html" %}
-
-{% block "title" %}Mano Knygos{% endblock%}
-
-{% block "content" %}
-
-<a class="btn btn-secondary btn-sm mt-1 mb-1" href="{% url 'instance_new' %}">Naujas egzempliorius</a>
-<br>
-<br>
-<h1>Egzemplioriai:</h1>
-{% for instance in instances %}
-<p><a href="{% url 'instance' instance.pk %}">{{ instance.book }}</a> - {{ instance.uuid }}<span class="{% if instance.is_overdue %}text-danger{% endif %}"> ({{ instance.due_back }},
-    {{ instance.get_status_display }})</span></p>
-{% if instance.reader == user %}
 <div>
-    <a class="btn btn-secondary btn-sm mt-1 mb-1" href="{% url 'instance_update' instance.id %}">Redaguoti</a>
-    <a class="btn btn-danger btn-sm mt-1 mb-1" href="{% url 'instance_delete' instance.id %}">Ištrinti</a>
+    <a class="btn btn-secondary btn-sm mt-1 mb-1" href="{% url 'instance_update' instance.pk %}">Redaguoti</a>
+    <a class="btn btn-danger btn-sm mt-1 mb-1" href="{% url 'instance_delete' instance.pk %}">Ištrinti</a>
 </div>
-{% endif %}
-<hr>
-
-{% endfor %}
-{% endblock %}
 ```
 
 ## Kaip padaryti patogesnį datos/laiko įvedimą (datepicker)
