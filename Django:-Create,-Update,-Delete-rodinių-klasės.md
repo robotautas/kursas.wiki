@@ -119,6 +119,7 @@ class BookInstanceCreateView(LoginRequiredMixin, UserPassesTestMixin, generic.Cr
     def test_func(self):
         return self.request.user.profile.is_employee
 ```
+Beje, jei formoje nebūtų datos pasirinkimo, galėtume atskiros formos forms.py ir nekurti, o tiesiog nurodyti fields = parametrą views'e (dabar - užkomentauotas).
 
 Sukuriame path, faile library/urls:
 ```python
