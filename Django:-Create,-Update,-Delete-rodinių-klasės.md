@@ -18,7 +18,7 @@ class BookInstanceDetailView(LoginRequiredMixin, UserPassesTestMixin, generic.De
     template_name = "instance.html"
 
     def test_func(self):
-        return self.request.user.profile.is_employee
+        return self.request.user.is_employee
 ```
 
 Sukuriame path, faile library/urls:
@@ -43,16 +43,27 @@ Sukuriame html, faile instances.html:
 {% endblock%}
 ```
 
+Į svetainės meniu įdedame Egzempliorių administravimo nuorodą, kuri matoma tik darbuotojui. base.html:
+```python
+            {% if user.is_employee %}
+            <li class="nav-item">
+                <a class="nav-link" href="{% url 'instances' %}">Administration</a>
+            </li>
+            {% endif %}
+```
 ## DetailView klasė
 
 ```python
 from django.views import generic
-from django.contrib.auth.mixins import LoginRequiredMixin
+from django.contrib.auth.mixins import LoginRequiredMixin, UserPassesTestMixin
 
-class BookInstanceDetailView(LoginRequiredMixin, generic.DetailView):
+class BookInstanceDetailView(LoginRequiredMixin, UserPassesTestMixin, generic.DetailView):
     model = BookInstance
     context_object_name = "instance"
     template_name = "instance.html"
+
+    def test_func(self):
+        return self.request.user.profile.is_employee
 ```
 
 Sukuriame path, faile library/urls:
