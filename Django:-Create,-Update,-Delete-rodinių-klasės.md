@@ -121,7 +121,7 @@ class BookInstanceCreateView(LoginRequiredMixin, UserPassesTestMixin, generic.Cr
 ```
 
 PAPILDOMAI:
-Jei sukūrimo metu prie modeliui reikėtų automatiškai priskirti prisijungusį vartotoją, reikėtų perrašyti ir form_valid funkciją, pvz:
+Jei sukūrimo metu modeliui reikėtų priskirti prisijungusį vartotoją, reikės perrašyti ir form_valid funkciją, pvz:
 
 ```python
     def form_valid(self, form):
