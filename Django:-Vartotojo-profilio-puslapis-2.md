@@ -1,4 +1,63 @@
-# Praplečiame vartotojo formą
+# Sukuriame Profilio 
+
+Šį kartą naudosime supaprastintas Crispy formas.
+
+Jei dirbame su **Bootstrap4** (tai galima pasižiūrėti base.html failo viršuje):
+
+Reikės įsidiegti tai:
+```console
+pip install django-crispy-forms crispy-bootstrap4
+```
+
+Į settings.py įdėti:
+```python
+INSTALLED_APPS = [
+    'tinymce',
+    'library',
+    'crispy_forms',
+    'crispy_bootstrap4',
+    'django.contrib.admin',
+    'django.contrib.auth',
+    'django.contrib.contenttypes',
+    'django.contrib.sessions',
+    'django.contrib.messages',
+    'django.contrib.staticfiles',
+]
+```
+
+settings.py gale:
+```python
+CRISPY_TEMPLATE_PACK = 'bootstrap4'
+```
+
+Jei dirbame su **Bootstrap5**:
+
+Reikės įsidiegti tai:
+```console
+pip install django-crispy-forms crispy-bootstrap5
+```
+
+```python
+INSTALLED_APPS = [
+    'tinymce',
+    'library',
+    'crispy_forms',
+    'crispy_bootstrap5',
+    'django.contrib.admin',
+    'django.contrib.auth',
+    'django.contrib.contenttypes',
+    'django.contrib.sessions',
+    'django.contrib.messages',
+    'django.contrib.staticfiles',
+]
+```
+
+settings.py gale:
+```python
+
+CRISPY_ALLOWED_TEMPLATE_PACKS = "bootstrap5"
+CRISPY_TEMPLATE_PACK = 'bootstrap5'
+```
 
 Padarysime, kad prie vartotojo leistų prisegti nuotrauką. Ši informacija bus atvaizduojama naujame profilio puslapyje.
 
@@ -157,64 +216,7 @@ Susikuriame naują vartotoją per registracijos formą ir pasitikrinkite, ar aut
 
 # Padarome profilio puslapį redaguojamą
 
-Šį kartą naudosime supaprastintas Crispy formas.
 
-Jei dirbame su **Bootstrap4** (tai galima pasižiūrėti base.html failo viršuje):
-
-Reikės įsidiegti tai:
-```console
-pip install django-crispy-forms crispy-bootstrap4
-```
-
-Į settings.py įdėti:
-```python
-INSTALLED_APPS = [
-    'tinymce',
-    'library',
-    'crispy_forms',
-    'crispy_bootstrap4',
-    'django.contrib.admin',
-    'django.contrib.auth',
-    'django.contrib.contenttypes',
-    'django.contrib.sessions',
-    'django.contrib.messages',
-    'django.contrib.staticfiles',
-]
-```
-
-settings.py gale:
-```python
-CRISPY_TEMPLATE_PACK = 'bootstrap4'
-```
-
-Jei dirbame su **Bootstrap5**:
-
-Reikės įsidiegti tai:
-```console
-pip install django-crispy-forms crispy-bootstrap5
-```
-
-```python
-INSTALLED_APPS = [
-    'tinymce',
-    'library',
-    'crispy_forms',
-    'crispy_bootstrap5',
-    'django.contrib.admin',
-    'django.contrib.auth',
-    'django.contrib.contenttypes',
-    'django.contrib.sessions',
-    'django.contrib.messages',
-    'django.contrib.staticfiles',
-]
-```
-
-settings.py gale:
-```python
-
-CRISPY_ALLOWED_TEMPLATE_PACKS = "bootstrap5"
-CRISPY_TEMPLATE_PACK = 'bootstrap5'
-```
 
 Susikuriame vartotojo ir profilio atnaujinimo formas faile library/forms.py:
 ```python
