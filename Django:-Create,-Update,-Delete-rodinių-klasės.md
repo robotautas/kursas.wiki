@@ -120,16 +120,6 @@ class BookInstanceCreateView(LoginRequiredMixin, UserPassesTestMixin, generic.Cr
         return self.request.user.profile.is_employee
 ```
 
-PAPILDOMAI:
-Jei sukūrimo metu modeliui reikėtų priskirti prisijungusį vartotoją, reikės perrašyti ir form_valid funkciją, pvz:
-
-```python
-    def form_valid(self, form):
-        form.instance.user = self.request.user
-        form.save()
-        return super().form_valid(form)
-```
-
 Sukuriame path, faile library/urls:
 ```python
     path("instances/create", views.BookInstanceCreateView.as_view(), name="instance_create"),
@@ -160,8 +150,20 @@ Sukuriame html, faile instance_form.html:
 ```
 
 PAPILDOMAI:
+Jei sukūrimo metu modeliui reikėtų priskirti prisijungusį vartotoją, reikės perrašyti ir form_valid funkciją, pvz:
+
+views.py:
+```python
+    def form_valid(self, form):
+        form.instance.user = self.request.user
+        form.save()
+        return super().form_valid(form)
+```
+
+PAPILDOMAI:
 Jei CreateView view'e prireiktų į formą įdėti kintamąjį (id lauką) iš URL adreso, galime padaryti pavyzdžiui taip:
 
+views.py:
 ```python
 def form_valid(self, form):
     form.instance.reader = User.objects.get(pk=self.kwargs['pk'])
