@@ -185,6 +185,27 @@ Kad programa dabar prisijungimui naudotų mūsų naują vartotoją, settings.py 
 AUTH_USER_MODEL = 'library.CustomUser'
 ```
 
+Taip pat teks patobulinti vartotojo registraciją, kad naudotų mūsų naują vartotoją.
+
+Tam forms.py faile įdėdame naują vartotojo kūrimo formą:
+```python
+from .models import CustomUser
+from django.contrib.auth.forms import UserCreationForm
+
+class CustomUserCreateForm(UserCreationForm):
+    class Meta:
+        model = CustomUser
+        fields = ['username', 'email', 'password1', 'password2']
+```
+
+Taip pat perrašome registracijos view'są, kad naudotų naują formą:
+```python
+class SignUpView(generic.CreateView):
+    form_class = CustomUserCreateForm
+    template_name = "signup.html"
+    success_url = reverse_lazy("login")
+```
+
 Nepamirštame migracijų!
 
 Kad vartotojui nepriskyrus jokios nuotraukos, būtų rodoma numatytoji, į media katalogą įdėkite failą default.png (numatytąjį paveikslėlį)
