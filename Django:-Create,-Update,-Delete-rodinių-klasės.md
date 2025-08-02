@@ -1,6 +1,6 @@
 # Create, Update, Delete rodinių klasės
 
-Šioje paskaitoje prisiminsime ListView, DetailView ir papildomai išmoksime CreateView, UpdateView, DeleteView class-based viewų.
+Šioje paskaitoje prisiminsime ListView, DetailView ir papildomai išmoksime kurti class-based view'sus CreateView, UpdateView, DeleteView.
 
 Tam vartotojui pridėsime papildomą lauką is_employee, kuris nurodys kad šis vartotojas yra darbuotojas/administratius. Prisijungęs jis administruoti knygų egzempliorius: visus juos peržiūrėti. Taip pat kurti, redaguoti, trinti per svetainę (ne per admin).
 
