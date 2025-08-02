@@ -2,7 +2,7 @@
 
 ## Crispy Formos
 
-Crispy leidžia pritaikyti Bootstrap dizainą automatinėms Django formoms.
+Vartotojo profilyje naudosime Crispy formas. Crispy leidžia pritaikyti Bootstrap dizainą automatinėms Django formoms.
 
 Jei dirbame su **Bootstrap4** (tai galima pasižiūrėti base.html failo viršuje):
 
