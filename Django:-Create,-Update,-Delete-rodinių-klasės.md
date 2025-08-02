@@ -47,7 +47,7 @@ Sukuriame html, faile instances.html:
 ```python
             {% if user.is_employee %}
             <li class="nav-item">
-                <a class="nav-link" href="{% url 'instances' %}">Administration</a>
+                <a class="nav-link" href="{% url 'instances' %}">Administravimas</a>
             </li>
             {% endif %}
 ```
