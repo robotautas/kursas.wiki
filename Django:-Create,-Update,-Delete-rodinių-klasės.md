@@ -188,6 +188,7 @@ class BookInstanceUpdateView(LoginRequiredMixin, UserPassesTestMixin, generic.Up
     def test_func(self):
         return self.request.user.profile.is_employee
 ```
+Kaip minėta aukščiau, atskiros formos ir html šablono nenaudosime. Panaudosime tuos pačius iš CreateView.
 
 Sukuriame path, faile library/urls:
 ```python
