@@ -180,6 +180,11 @@ Galiausiai sukuriame naują profile.html:
 </nav>
 ```
 
+Kad programa dabar prisijungimui naudotų mūsų naują vartotoją, settings.py įrašome:
+```python
+AUTH_USER_MODEL = 'library.CustomUser'
+```
+
 Nepamirštame migracijų!
 
 Kad vartotojui nepriskyrus jokios nuotraukos, būtų rodoma numatytoji, į media katalogą įdėkite failą default.png (numatytąjį paveikslėlį)
