@@ -63,7 +63,7 @@ CRISPY_TEMPLATE_PACK = 'bootstrap5'
 
 Padarysime, kad prie vartotojo leistų prisegti nuotrauką. Ši informacija bus atvaizduojama naujame profilio puslapyje.
 
-Sukuriame naują modelį faile models.py:
+Papildome Django User modelį nuotraukos lauku models.py:
 ```python
 from django.contrib.auth.models import AbstractUser
 
