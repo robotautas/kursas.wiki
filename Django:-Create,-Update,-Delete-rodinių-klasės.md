@@ -6,7 +6,7 @@ Tam vartotojui pridėsime papildomą lauką is_employee, kuris nurodys kad šis 
 
 ## ListView klasė
 
-Iš pradžių sukuriame (patobuliname jau įprastą ListView). Tam, kad šį puslapį galėtų peržiūrėti tik prisijungę vartotojai, paveldime LoginRequiredMixin. Faile library/views:
+ListView jau žinome. Jį papildome įtraukdami paveldimą UserPassesMixin klasę. Ji leidžia praleisti tik tuo atve:
 
 ```python
 from django.views import generic
