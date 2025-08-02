@@ -1,5 +1,9 @@
 # Create, Update, Delete rodinių klasės
 
+Šioje paskaitoje prisiminsime ListView, DetailView ir papildomai išmoksime CreateView, UpdateView, DeleteView class-based viewų.
+
+Tam vartotojui pridėsime papildomą lauką is_employee, kuris nurodys kad šis vartotojas yra darbuotojas/administratius. Prisijungęs jis administruoti knygų egzempliorius: visus juos peržiūrėti. Taip pat kurti, redaguoti, trinti per svetainę (ne per admin).
+
 ## ListView klasė
 
 Iš pradžių sukuriame (patobuliname jau įprastą ListView). Tam, kad šį puslapį galėtų peržiūrėti tik prisijungę vartotojai, paveldime LoginRequiredMixin. Faile library/views:
