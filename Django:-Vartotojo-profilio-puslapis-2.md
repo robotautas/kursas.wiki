@@ -108,26 +108,26 @@ class ProfileUpdateView(LoginRequiredMixin, generic.UpdateView):
 Galiausiai sukuriame naują profile.html:
 ```html
 {% extends "base.html" %}
-{% block "title" %}Vartotojo profilis{% endblock %}
+
+{% block "title" %}Profile{% endblock %}
 
 {% block "content" %}
-<div class="content-section">
-      <img class="rounded-circle account-img" src="{{ user.profile.photo.url }}">
-      <h2 class="account-heading">{{ user.username }}</h2>
-      <p class="text-secondary">{{ user.email }}</p>
-      <p class="text-secondary">Vardas: {{ user.first_name }}</p>
-      <p class="text-secondary">Pavardė: {{ user.last_name }}</p>
-      <!-- FORM HERE -->
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-4">
+            <img class="rounded-circle account-img" style="width: 300px" src="{{ user.photo.url }}">
+            <h2 class="mb-4 text-center">Profile</h2>
+            <img class="rounded-circle account-img" style="width: 100px" src="{{ task.user.photo.url }}">
+            <form method="post" enctype="multipart/form-data">
+                {% csrf_token %}
+                {% load crispy_forms_tags %}
+                {{ form | crispy }}
+                <button type="submit" class="btn btn-primary w-100">Update</button>
+            </form>
+        </div>
     </div>
 </div>
 {% endblock %}
-```
-
-Įdedame į library/admin.py:
-```python
-from .models import Author, Genre, Book, BookInstance, BookReview, Profile
-
-admin.site.register(Profile)
 ```
 
 Įdedame naują nuorodą (href="{% url 'profile' %}") į meniu, paveikslėlio ir vartotojo vardo tage, faile base.html:
