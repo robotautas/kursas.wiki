@@ -120,6 +120,7 @@ class BookInstanceCreateView(LoginRequiredMixin, UserPassesTestMixin, generic.Cr
         return self.request.user.profile.is_employee
 ```
 
+PAPILDOMAI:
 Jei sukūrimo metu prie modeliui reikėtų automatiškai priskirti prisijungusį vartotoją, reikėtų perrašyti ir form_valid funkciją, pvz:
 
 ```python
@@ -131,43 +132,34 @@ Jei sukūrimo metu prie modeliui reikėtų automatiškai priskirti prisijungusį
 
 Sukuriame path, faile library/urls:
 ```python
-    path('instances/new', views.BookInstanceCreateView.as_view(), name='instance_new'),
-```
-
-Prie knygos egzemplioriaus pridedame metodą:
-```python
-    def get_absolute_url(self):
-        """Nurodo konkretaus aprašymo galinį adresą"""
-        return reverse('book-detail', args=[str(self.id)])
+    path("instances/create", views.BookInstanceCreateView.as_view(), name="instance_create"),
 ```
 
 Sukuriame html, faile instance_form.html:
 ```python
 {% extends "base.html" %}
 {% block "title" %}Egzemplioriaus kūrimas/redagavimas{% endblock%}
-
 {% block "content" %}
 <div class="content-section">
     <form method="POST">
     {% csrf_token %}
     {% load crispy_forms_tags %}
-        <legend class="border-bottom mb-4">Knygos Egzemplioriaus kūrimas/redagavimas</legend>
-        {{ form|crispy }}
+    <legend class="border-bottom mb-4">Knygos Egzemplioriaus kūrimas/redagavimas</legend>
+        {{ form | crispy }}
         <div class="form-group">
             <button class="btn btn-outline-info" type="submit">Išsaugoti</button>
         </div>
     </form>
 </div>
-{% endblock %}
+{% endblock%}
 ```
 
 Įdedame į instances.html įdedame mygtuką:
 ```python
-<a class="btn btn-secondary btn-sm mt-1 mb-1" href="{% url 'instance_new' %}">Naujas egzempliorius</a>
+<a class="btn btn-secondary btn-sm mt-1 mb-1" href="{% url 'instance_create' %}">Naujas egzempliorius</a>
 ```
 
 PAPILDOMAI:
-
 Jei CreateView view'e prireiktų į formą įdėti kintamąjį (id lauką) iš URL adreso, galime padaryti pavyzdžiui taip:
 
 ```python
