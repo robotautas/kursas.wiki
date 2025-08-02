@@ -2,7 +2,7 @@
 
 Šioje paskaitoje prisiminsime ListView, DetailView. Ir papildomai išmoksime kurti class-based view'sus CreateView, UpdateView, DeleteView.
 
-Tam vartotojui pridėsime papildomą lauką is_employee, kuris nurodys kad šis vartotojas yra darbuotojas/administratorius. Prisijungęs (ne per admin) jis galės administruoti knygų egzempliorius: visus juos peržiūrėti. Taip pat kurti, redaguoti, trinti per svetainę (ne per admin).
+Tam vartotojui pridėsime papildomą lauką is_employee, kuris nurodys kad šis vartotojas yra darbuotojas/administratorius. Prisijungęs (ne per admin) jis galės administruoti knygų egzempliorius: visus juos peržiūrėti. Taip pat kurti, redaguoti, trinti per svetainę egzempliorius.
 
 ## ListView klasė
 
