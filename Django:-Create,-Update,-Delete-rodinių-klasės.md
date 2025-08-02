@@ -53,6 +53,9 @@ Sukuriame html, faile instances.html:
 ```
 ## DetailView klasė
 
+Padarome, kad paspaudus ant egzemplioriaus, užeitų į jo išsamų aprašymą:
+
+Papildome views.py:
 ```python
 from django.views import generic
 from django.contrib.auth.mixins import LoginRequiredMixin, UserPassesTestMixin
@@ -68,23 +71,24 @@ class BookInstanceDetailView(LoginRequiredMixin, UserPassesTestMixin, generic.De
 
 Sukuriame path, faile library/urls:
 ```python
-    path('instances/<int:pk>', views.BookInstanceDetailView.as_view(), name="instance"),
+    path("instances/<int:pk>", views.BookInstanceDetailView.as_view(), name="instance"),
 ```
 
 Sukuriame html. Jei objekto pavadinimas nenurodytas, jo laukus pasiekiame per object.. Faile instance.html.html:
 
 ```html
 {% extends "base.html" %}
-
-{% block "title" %}Egzempliorius{% endblock%}
-
+{% block "title" %}Knygų egzempliorius{% endblock%}
 {% block "content" %}
-<h1>Knygos egzempliorius {{ instance.uuid }}</h1>
-<p><strong>Knyga: </strong>{{ instance.book }}</p>
+<h1 class="display-5">Knyga "{{ instance.book.title }}"</h1>
+<p><strong>UUID: </strong>{{ instance.uuid }}</p>
+<p><strong>Skaitytojas: </strong>
+    <img class="rounded-circle account-img" style="width: 30px" src="{{ instance.reader.profile.photo.url }}">
+    {{ instance.reader }}
+</p>
+<p><strong>Bus prieinama: </strong><span class="{% if instance.is_overdue %}text-danger{% endif %}">{{ instance.due_back }}</span></p>
 <p><strong>Būsena: </strong>{{ instance.get_status_display }}</p>
-<p><strong>Paimta iki: </strong>{{ instance.due_back }}</p>
-<p><strong>Paėmė: </strong><img class="rounded-circle" style="width: 30px" src="{{ instance.reader.profile.photo.url }}"> {{ instance.reader }}</p>
-{% endblock %}
+{% endblock%}
 ```
 
 ## CreateView klasė
