@@ -85,11 +85,19 @@ class CustomUserChangeForm(forms.ModelForm):
 
 Sukuriame rodinį faile views.py:
 ```python
-from django.contrib.auth.decorators import login_required
+from django.contrib.auth.mixins import LoginRequiredMixin
+from .models import Task, CustomUser
+from .forms import CustomUserChangeForm
 
-@login_required
-def profile(request):
-    return render(request, 'profile.html')
+class ProfileUpdateView(LoginRequiredMixin, generic.UpdateView):
+    model = CustomUser
+    form_class = CustomUserChangeForm
+    template_name = 'profile.html'
+    success_url = reverse_lazy('profile')
+    context_object_name = "user"
+
+    def get_object(self, queryset=None):
+        return self.request.user
 ```
 
 Įdedame naują urls'ą į library/urls:
