@@ -92,19 +92,40 @@ Sukuriame html. Jei objekto pavadinimas nenurodytas, jo laukus pasiekiame per ob
 ```
 
 ## CreateView klasė
+Dabar padarysime, kad prisijungęs darbuotojas galėtų pridėti (sukurti) naują knygos egzempliorių:
+
+Iš pradžių sukuriame formą forms.py:
 
 ```python
-from django.views import generic
-from django.contrib.auth.mixins import LoginRequiredMixin
+class InstanceCreateUpdateForm(forms.ModelForm):
+    class Meta:
+        model = BookInstance
+        fields = ['book', 'reader', 'due_back', 'status']
+        widgets = {'due_back': forms.DateInput(attrs={'type': 'date'})}
+```
+Atkreipkite dėmesį, kaip nustatyta, kad kad formoje, įvedant datą, būtų matomas kalendorius (laikrodis), kad vartotojui būtų patogiau įvesti datą. Jei lauke norite nustatyti DateTime lauką, tai yra ir datą ir laiką, DateInput klasėje input_type reikšmę pakeiskite iš 'date' į "datetime-local".
 
-class BookByUserCreateView(LoginRequiredMixin, generic.CreateView):
+Taip pat svarbu, kad tiek modelio kūrimui, tiek redagavimui galima naudoti tą pačią formą ir tą patį html šabloną.
+
+Sukuriame naują view'są views.py:
+```python
+class BookInstanceCreateView(LoginRequiredMixin, UserPassesTestMixin, generic.CreateView):
     model = BookInstance
-    fields = ['book', 'due_back']
+    template_name = "instance_form.html"
+    form_class = InstanceCreateUpdateForm
+    # fields = ['book', 'reader', 'due_back', 'status']
     success_url = "/library/instances/"
-    template_name = 'instance_form.html'
 
+    def test_func(self):
+        return self.request.user.profile.is_employee
+```
+
+Jei sukūrimo metu prie modeliui reikėtų automatiškai priskirti prisijungusį vartotoją, reikėtų perrašyti ir form_valid funkciją, pvz:
+
+```python
     def form_valid(self, form):
-        form.instance.reader = self.request.user
+        form.instance.user = self.request.user
+        form.save()
         return super().form_valid(form)
 ```
 
