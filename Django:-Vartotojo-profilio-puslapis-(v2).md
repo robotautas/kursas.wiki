@@ -206,6 +206,14 @@ class SignUpView(generic.CreateView):
     success_url = reverse_lazy("login")
 ```
 
+Kad matytume naujo vartotojo rodinį admin puslapyje, reikės registruoti jį admin.py, :
+```python
+from django.contrib.auth.admin import UserAdmin
+from .models import CustomUser
+
+admin.site.register(CustomUser, UserAdmin)
+```
+
 Nepamirštame migracijų!
 
 Kad vartotojui nepriskyrus jokios nuotraukos, būtų rodoma numatytoji, į media katalogą įdėkite failą default.png (numatytąjį paveikslėlį)
