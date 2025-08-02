@@ -1,6 +1,6 @@
 # Sukuriame Profilio 
 
-Šį kartą naudosime supaprastintas Crispy formas.
+## Crispy leidžia pritaikyti Bootstrap dizainą automatinėms formoms.
 
 Jei dirbame su **Bootstrap4** (tai galima pasižiūrėti base.html failo viršuje):
 
