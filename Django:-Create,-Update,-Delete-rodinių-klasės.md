@@ -169,62 +169,44 @@ def form_valid(self, form):
 ```
 
 ## UpdateView klasė
+Išsamiame egzemplioriaus aprašyme įdėsime mygtuką, kuris leis paredaguoti egzempliorių.
 
-Kad knygos įrašą leistų atnaujinti tik tam vartotojui, kuris yra nurodytas jos reader lauke, paveldime UserPassesTestMixin ir perrašome metodą test_func, kuris gražina True tik tuomet, kai reader laukas sutampa su prisijungusiu vartotoju.
 ```python
-from django.views import generic
-from django.contrib.auth.mixins import LoginRequiredMixin
-from django.contrib.auth.mixins import UserPassesTestMixin
-
-class BookByUserUpdateView(LoginRequiredMixin, UserPassesTestMixin, UpdateView):
+class BookInstanceUpdateView(LoginRequiredMixin, UserPassesTestMixin, generic.UpdateView):
     model = BookInstance
-    fields = ['book', 'due_back']
-    success_url = "/library/instances/"
-    template_name = 'instance_form.html'
+    template_name = "instance_form.html"
+    form_class = InstanceCreateUpdateForm
+    # fields = ['book', 'reader', 'due_back', 'status']
+    # success_url = "/library/instances/"
 
-    def form_valid(self, form):
-        form.instance.reader = self.request.user
-        return super().form_valid(form)
+    def get_success_url(self):
+        return reverse("instance", kwargs={"pk": self.object.pk})
 
     def test_func(self):
-        instance = self.get_object()
-        return instance.reader == self.request.user
+        return self.request.user.profile.is_employee
 ```
 
 Sukuriame path, faile library/urls:
 ```python
-    path('instances/<int:pk>/update', views.BookInstanceUpdateView.as_view(), name='instance_update'),
+    path("instances/<int:pk>/update", views.BookInstanceUpdateView.as_view(), name="instance_update"),
 ```
 
-Įdedame atnaujinimo nuorodą į failą user_book.html:
+Įdedame atnaujinimo nuorodą į failą instance.html:
 ```html
-{% extends "base.html" %}
-
-{% block "title" %}Knygų egzemplioriai{% endblock%}
-
-{% block "content" %}
-
-<a class="btn btn-secondary btn-sm mt-1 mb-1" href="{% url 'instance_new' %}">Naujas egzempliorius</a>
-<br>
-<br>
-<h1>Egzemplioriai:</h1>
-{% for instance in instances %}
-<p><a href="{% url 'instance' instance.pk %}">{{ instance.book }}</a> - {{ instance.uuid }}<span class="{% if instance.is_overdue %}text-danger{% endif %}"> ({{ instance.due_back }},
-    {{ instance.get_status_display }})</span></p>
-{% if instance.reader == user %}
 <div>
-    <a class="btn btn-secondary btn-sm mt-1 mb-1" href="{% url 'instance_update' instance.id %}">Redaguoti</a>
+    <a class="btn btn-secondary btn-sm mt-1 mb-1" href="{% url 'instance_update' instance.pk %}">Redaguoti</a>
 </div>
-{% endif %}
-<hr>
+```
 
-{% endfor %}
-{% endblock %}
+PAPILDOMAI:
+Jei reikia, kad modelį leistų atnaujinti tik to modelio savininkui, galima test_func() perrašyti pavyzdžiui taip:
+```python
+    def test_func(self):
+        return self.get_object().user == self.request.user
 ```
 
 PAPILDOMAI:
 Jei reikėtų grįžti į to paties objekto DetailView, tuomet į views.py rodinį reikėtų įdėti:
-
 ```python
     def get_success_url(self):
         return reverse("order", kwargs={"pk": self.kwargs['pk']})
