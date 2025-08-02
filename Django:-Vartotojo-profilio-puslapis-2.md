@@ -4,12 +4,10 @@ Padarysime, kad prie vartotojo leistų prisegti nuotrauką. Ši informacija bus 
 
 Sukuriame naują modelį faile models.py:
 ```python
-class Profile(models.Model):
-    user = models.OneToOneField(User, on_delete=models.CASCADE)
-    photo = models.ImageField(default="profile_pics/default.png", upload_to="profile_pics")
+from django.contrib.auth.models import AbstractUser
 
-    def __str__(self):
-        return f"{self.user.username} profilis"
+class CustomUser(AbstractUser):
+    photo = models.ImageField(default="profile_pics/default.png", upload_to="profile_pics")
 ```
 
 Sukuriame rodinį faile views.py:
