@@ -126,7 +126,7 @@ Ir library/urls:
 path('profile/', views.ProfileUpdateView.as_view(), name='profile'),
 ```
 
-Galiausiai sukuriame naują profile.html:
+Taip pat profile.html:
 ```html
 {% extends "base.html" %}
 
@@ -135,11 +135,13 @@ Galiausiai sukuriame naują profile.html:
 {% block "content" %}
 <div class="container mt-5">
     <div class="row justify-content-center">
-        <div class="col-md-4">
-            <img class="rounded-circle account-img" style="width: 300px" src="{{ user.photo.url }}">
+        <div class="col-md">
+            <p><strong>Username: </strong>{{ user.username }}</p>
+            <p><strong>First Name: </strong>{{ user.first_name }}</p>
+            <p><strong>Last Name: </strong>{{ user.last_name }}</p>
+            <p><strong>Email: </strong>{{ user.email }}</p>
             <h2 class="mb-4 text-center">Profile</h2>
-            <img class="rounded-circle account-img" style="width: 100px" src="{{ task.user.photo.url }}">
-            <form method="post" enctype="multipart/form-data">
+            <form method="post">
                 {% csrf_token %}
                 {% load crispy_forms_tags %}
                 {{ form | crispy }}
@@ -153,52 +155,14 @@ Galiausiai sukuriame naują profile.html:
 
 Įdedame naują nuorodą (href="{% url 'profile' %}") į meniu, paveikslėlio ir vartotojo vardo tage, faile base.html:
 ```html
-<nav class="navbar navbar-expand-sm bg-dark navbar-dark">
-    <div class="container-fluid">
-        <ul class="navbar-nav">
-            <li class="nav-item">
-                <a class="nav-link active" href="{% url 'index' %}">HOME</a>
-            </li>
-            <li class="nav-item">
-                <a class="nav-link active" href="{% url 'authors' %}">Autoriai</a>
-            </li>
-            <li class="nav-item">
-                <a class="nav-link active" href="{% url 'books' %}">Knygos</a>
-            </li>
-            {% if user.is_authenticated %}
-            <li class="nav-item"><a class="nav-link" href="{% url 'profile' %}">
-                <svg class="bi bi-person" width="1.5em" height="1.5em" viewBox="0 0 16 16" fill="currentColor"
-                     xmlns="http://www.w3.org/2000/svg">
-                    <path fill-rule="evenodd"
-                          d="M13 14s1 0 1-1-1-4-6-4-6 3-6 4 1 1 1 1h10zm-9.995-.944v-.002.002zM3.022 13h9.956a.274.274 0 00.014-.002l.008-.002c-.001-.246-.154-.986-.832-1.664C11.516 10.68 10.289 10 8 10c-2.29 0-3.516.68-4.168 1.332-.678.678-.83 1.418-.832 1.664a1.05 1.05 0 00.022.004zm9.974.056v-.002.002zM8 7a2 2 0 100-4 2 2 0 000 4zm3-2a3 3 0 11-6 0 3 3 0 016 0z"
-                          clip-rule="evenodd"/>
-                </svg>
-                {{ user.get_username }}</a></li>
-            <li class="nav-item">
-                <a class="nav-link active" href="{% url 'mybooks' %}">Mano knygos</a>
-            </li>
-            <li class="nav-item">
-                <form method="post" action="{% url 'logout' %}">
-                    {% csrf_token %}
-                    <button class="nav-link active" type="submit">Atsijungti</button>
-                </form>
-            </li>
-            {% else %}
-            <li class="nav-item">
-                <a class="nav-link active" href="{% url 'login' %}">Prisijungti</a>
-            </li>
-            <li class="nav-item">
-                <a class="nav-link active" href="{% url 'register' %}">Registruotis</a>
-            </li>
-            {% endif %}
-            <li>
-                <form action="{% url 'search' %}" method="get" class="form-inline my-2 my-md-0">
-                    <input name="query" class="form-control" type="text" placeholder="Paieška">
-                </form>
-            </li>
-        </ul>
-    </div>
-</nav>
+<li class="nav-item"><a class="nav-link" href="{% url 'profile' %}">
+<svg class="bi bi-person" width="1.5em" height="1.5em" viewBox="0 0 16 16" fill="currentColor"
+     xmlns="http://www.w3.org/2000/svg">
+    <path fill-rule="evenodd"
+          d="M13 14s1 0 1-1-1-4-6-4-6 3-6 4 1 1 1 1h10zm-9.995-.944v-.002.002zM3.022 13h9.956a.274.274 0 00.014-.002l.008-.002c-.001-.246-.154-.986-.832-1.664C11.516 10.68 10.289 10 8 10c-2.29 0-3.516.68-4.168 1.332-.678.678-.83 1.418-.832 1.664a1.05 1.05 0 00.022.004zm9.974.056v-.002.002zM8 7a2 2 0 100-4 2 2 0 000 4zm3-2a3 3 0 11-6 0 3 3 0 016 0z"
+          clip-rule="evenodd"/>
+</svg>
+{{ user.get_username }}</a></li>
 ```
 
 Kad programa dabar prisijungimui naudotų mūsų naują vartotoją, settings.py įrašome:
