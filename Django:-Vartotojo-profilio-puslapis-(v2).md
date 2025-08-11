@@ -172,7 +172,7 @@ AUTH_USER_MODEL = 'library.CustomUser'
 
 Taip pat teks patobulinti vartotojo registraciją, kad naudotų mūsų naują vartotoją.
 
-Tam forms.py faile įdėdame naują vartotojo kūrimo formą:
+Tam forms.py faile įdedame naują vartotojo kūrimo formą:
 ```python
 from .models import CustomUser
 from django.contrib.auth.forms import UserCreationForm
