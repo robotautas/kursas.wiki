@@ -185,6 +185,8 @@ class CustomUserCreateForm(UserCreationForm):
 
 Taip pat perrašome registracijos view'są, kad naudotų naują formą:
 ```python
+from .forms import CustomUserCreateForm
+
 class SignUpView(generic.CreateView):
     form_class = CustomUserCreateForm
     template_name = "signup.html"
