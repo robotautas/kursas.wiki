@@ -41,6 +41,46 @@ from . import views
     path('profile/', views.ProfileUpdateView.as_view(), name='profile'),
 ```
 
+Sukuriame profilio redagavimo šabloną profile.html:
+
+```html
+{% extends "base.html" %}
+
+{% block "title" %}Profile{% endblock %}
+
+{% block "content" %}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md">
+            <p><strong>Username: </strong>{{ user.username }}</p>
+            <p><strong>First Name: </strong>{{ user.first_name }}</p>
+            <p><strong>Last Name: </strong>{{ user.last_name }}</p>
+            <p><strong>Email: </strong>{{ user.email }}</p>
+            <h2 class="mb-4 text-center">Profile</h2>
+            <form method="post">
+                {% csrf_token %}
+                {% load crispy_forms_tags %}
+                {{ form | crispy }}
+                <button type="submit" class="btn btn-primary w-100">Update</button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
+```
+
+base.html padarome, kad puslapio paspaudus ant vartotojo ikonos, patektume į profilio puslapį (href="{% url 'profile' %}) :
+```html
+                <li class="nav-item"><a class="nav-link" href="{% url 'profile' %}">
+                    <svg class="bi bi-person" width="1.5em" height="1.5em" viewBox="0 0 16 16" fill="currentColor"
+                         xmlns="http://www.w3.org/2000/svg">
+                        <path fill-rule="evenodd"
+                              d="M13 14s1 0 1-1-1-4-6-4-6 3-6 4 1 1 1 1h10zm-9.995-.944v-.002.002zM3.022 13h9.956a.274.274 0 00.014-.002l.008-.002c-.001-.246-.154-.986-.832-1.664C11.516 10.68 10.289 10 8 10c-2.29 0-3.516.68-4.168 1.332-.678.678-.83 1.418-.832 1.664a1.05 1.05 0 00.022.004zm9.974.056v-.002.002zM8 7a2 2 0 100-4 2 2 0 000 4zm3-2a3 3 0 11-6 0 3 3 0 016 0z"
+                              clip-rule="evenodd"/>
+                    </svg>
+                    {{ user.get_username }}</a></li>
+```
+
 # Prie vartotojo pridedame papildomus laukus
 Padarysime, kad prie vartotojo leistų prisegti nuotrauką. Ši informacija bus atvaizduojama naujame profilio puslapyje.
 
