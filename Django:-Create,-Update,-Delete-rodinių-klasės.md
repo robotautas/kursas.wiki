@@ -226,14 +226,7 @@ Jei reikia, kad modelį leistų atnaujinti tik to modelio savininkui, galima tes
 ```
 
 PAPILDOMAI:
-Jei reikėtų grįžti į to paties objekto DetailView, tuomet į views.py rodinį reikėtų įdėti:
-```python
-    def get_success_url(self):
-        return reverse("order", kwargs={"pk": self.kwargs['pk']})
-```
-
-ARBA:
-
+Pavyzdžiui, jei paredagavus užsakymo eilutę (prekę, kiekius), norėtume grįžti į tą patį užsakymą (ne į eilutę), tuomet į views.py rodinį reikėtų įdėti:
 ```python
     def get_success_url(self):
         return reverse("order", kwargs={"pk": self.get_object().order.pk})
