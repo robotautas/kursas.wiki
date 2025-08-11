@@ -31,6 +31,16 @@ class ProfileUpdateView(LoginRequiredMixin, generic.UpdateView):
         return self.request.user
 ```
 
+Pridedame kelią į library/urls.py:
+
+```python
+from . import views
+
+...
+
+    path('profile/', views.ProfileUpdateView.as_view(), name='profile'),
+```
+
 # Prie vartotojo pridedame papildomus laukus
 Padarysime, kad prie vartotojo leistų prisegti nuotrauką. Ši informacija bus atvaizduojama naujame profilio puslapyje.
 
