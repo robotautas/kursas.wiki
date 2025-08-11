@@ -69,7 +69,7 @@ Sukuriame profilio redagavimo šabloną profile.html:
 {% endblock %}
 ```
 
-base.html padarome, kad puslapio paspaudus ant vartotojo ikonos, patektume į profilio puslapį (href="{% url 'profile' %}) :
+Įdedame naują nuorodą (href="{% url 'profile' %}") į meniu, paveikslėlio ir vartotojo vardo tage, faile base.html:
 ```html
 <li class="nav-item"><a class="nav-link" href="{% url 'profile' %}">
 <svg class="bi bi-person" width="1.5em" height="1.5em" viewBox="0 0 16 16" fill="currentColor"
