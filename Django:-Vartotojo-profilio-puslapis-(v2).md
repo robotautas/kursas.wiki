@@ -92,16 +92,16 @@ class CustomUser(AbstractUser):
     photo = models.ImageField(default="profile_pics/default.png", upload_to="profile_pics")
 ```
 
-Įdėdame vartotojo redagavimo formą į forms.py:
+Paredaguojame vartotojo redagavimo formą forms.py:
 
 ```python
 from django import forms
 from .models import CustomUser
 
-class CustomUserChangeForm(forms.ModelForm):
+class UserChangeForm(forms.ModelForm):
     class Meta:
         model = CustomUser
-        fields = ['username', 'email', 'first_name', 'last_name', 'photo']
+        fields = ['first_name', 'last_name', 'email', 'photo']
 ```
 
 Sukuriame rodinį faile views.py:
