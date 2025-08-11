@@ -27,7 +27,6 @@ Sukuriame path, faile library/urls:
 ```
 
 Sukuriame html, faile instances.html:
-
 ```html
 {% extends "base.html" %}
 {% block "title" %}Knygų egzemplioriai{% endblock%}
@@ -144,7 +143,7 @@ Sukuriame html, faile instance_form.html:
 {% endblock%}
 ```
 
-Įdedame į instances.html įdedame mygtuką:
+Įdedame mygtuką į instances.html:
 ```python
 <a class="btn btn-secondary btn-sm mt-1 mb-1" href="{% url 'instance_create' %}">Naujas egzempliorius</a>
 ```
