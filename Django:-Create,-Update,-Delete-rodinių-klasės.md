@@ -70,7 +70,7 @@ Sukuriame path, faile library/urls:
     path("instances/<int:pk>", views.BookInstanceDetailView.as_view(), name="instance"),
 ```
 
-Sukuriame html. Jei objekto pavadinimas (context_object_name) nenurodytas, jo laukus pasiekiame per object.. Faile instance.html:
+Sukuriame html. Jei objekto pavadinimas (context_object_name) nenurodytas, jo laukus pasiekiame per "object.". Faile instance.html:
 
 ```html
 {% extends "base.html" %}
