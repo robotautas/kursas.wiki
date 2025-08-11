@@ -104,7 +104,7 @@ class UserChangeForm(forms.ModelForm):
         fields = ['first_name', 'last_name', 'email', 'photo']
 ```
 
-Sukuriame rodinį faile views.py:
+Sutikriname, ar niekas nepapasikeitė (neturėtų) views.py:
 ```python
 from django.contrib.auth.mixins import LoginRequiredMixin
 from .models import Task, CustomUser
@@ -121,9 +121,9 @@ class ProfileUpdateView(LoginRequiredMixin, generic.UpdateView):
         return self.request.user
 ```
 
-Įdedame naują urls'ą į library/urls:
+Ir library/urls:
 ```python
-    path('profile/', views.profile, name='profile'),
+path('profile/', views.ProfileUpdateView.as_view(), name='profile'),
 ```
 
 Galiausiai sukuriame naują profile.html:
