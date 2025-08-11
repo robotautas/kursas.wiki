@@ -153,7 +153,7 @@ Taip pat profile.html:
 {% endblock %}
 ```
 
-Įdedame naują nuorodą (href="{% url 'profile' %}") į meniu, paveikslėlio ir vartotojo vardo tage, faile base.html:
+Ir base.html:
 ```html
 <li class="nav-item"><a class="nav-link" href="{% url 'profile' %}">
 <svg class="bi bi-person" width="1.5em" height="1.5em" viewBox="0 0 16 16" fill="currentColor"
