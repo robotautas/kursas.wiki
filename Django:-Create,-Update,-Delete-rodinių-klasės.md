@@ -62,7 +62,7 @@ class BookInstanceDetailView(LoginRequiredMixin, UserPassesTestMixin, generic.De
     template_name = "instance.html"
 
     def test_func(self):
-        return self.request.user.profile.is_employee
+        return self.request.user.is_staff
 ```
 
 Sukuriame path, faile library/urls:
