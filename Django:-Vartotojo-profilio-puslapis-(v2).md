@@ -242,6 +242,11 @@ from .models import CustomUser
 admin.site.register(CustomUser, UserAdmin)
 ```
 
+Tam, kad profilio redagavimo forma galėtų priimti nuotrauką, paredaguokite šią eilutę profile.html:
+```html
+            <form method="post" enctype="multipart/form-data">
+```
+
 Kad vartotojui nepriskyrus jokios nuotraukos, būtų rodoma numatytoji, į media katalogą įdėkite failą default.png (numatytąjį paveikslėlį)
 
 # Automatiškai sumažiname ir atvaizduojame nuotraukas:
