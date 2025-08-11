@@ -12,13 +12,13 @@ ListView jau žinome. Jį papildome įtraukdami paveldimą UserPassesMixin klas�
 from django.views import generic
 from django.contrib.auth.mixins import LoginRequiredMixin, UserPassesTestMixin
 
-class BookInstanceDetailView(LoginRequiredMixin, UserPassesTestMixin, generic.DetailView):
+class BookInstanceListView(LoginRequiredMixin, UserPassesTestMixin, generic.ListView):
     model = BookInstance
-    context_object_name = "instance"
-    template_name = "instance.html"
+    context_object_name = "instances"
+    template_name = "instances.html"
 
     def test_func(self):
-        return self.request.user.is_employee
+        return self.request.user.is_staff
 ```
 
 Sukuriame path, faile library/urls:
