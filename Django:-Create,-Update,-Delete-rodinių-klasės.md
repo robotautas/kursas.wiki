@@ -189,6 +189,7 @@ def form_valid(self, form):
 ## UpdateView klasė
 Išsamiame egzemplioriaus aprašyme įdėsime mygtuką, kuris leis paredaguoti egzempliorių.
 
+Iš pradžių aprašome rodinį faile views.py:
 ```python
 class BookInstanceUpdateView(LoginRequiredMixin, UserPassesTestMixin, generic.UpdateView):
     model = BookInstance
