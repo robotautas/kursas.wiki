@@ -232,6 +232,8 @@ class BookReview(models.Model):
 ```
 Nuo šio momento gali nepavykti įvykdyti migracijų, nes visi ryšiai į vartotoją dabar turi rodyti į naują vartotoją. Paprasčiausias sprendimas - iš naujo sukurti duomenų bazę (taip prarasime visus joje esančius duomenis). Tam reikės ištrinti patį duomenų bazės failą (db.sqlite3) ir failus, esančius kataloge library/migrations(išskyrus __init__.py failą!).
 
+Dabar atliekame migracijas ir iš naujo įrašome (importuojame) duomenis į duomenų bazę.
+
 Kad matytume naujo vartotojo rodinį admin puslapyje, reikės registruoti jį admin.py, :
 ```python
 from django.contrib.auth.admin import UserAdmin
