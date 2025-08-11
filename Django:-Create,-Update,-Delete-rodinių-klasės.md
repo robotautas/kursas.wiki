@@ -45,7 +45,7 @@ Sukuriame html, faile instances.html:
 
 Į svetainės meniu įdedame Egzempliorių administravimo nuorodą, kuri matoma tik darbuotojui. base.html:
 ```python
-            {% if user.is_employee %}
+            {% if user.is_staff %}
             <li class="nav-item">
                 <a class="nav-link" href="{% url 'instances' %}">Administravimas</a>
             </li>
