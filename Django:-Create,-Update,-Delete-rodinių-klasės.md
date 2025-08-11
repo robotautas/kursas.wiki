@@ -241,14 +241,10 @@ class BookInstanceDeleteView(LoginRequiredMixin, UserPassesTestMixin, generic.De
     model = BookInstance
     template_name = "instance_delete.html"
     context_object_name = "instance"
-    success_url = "/library/instances/"
+    success_url = reverse_lazy('instances')
 
     def test_func(self):
-        return self.request.user.profile.is_employee
-
-    def form_valid(self, form):
-        messages.success(self.request, _("Book Instance deleted"))
-        return super().form_valid(form)
+        return self.request.user.is_staff
 ```
 
 Sukuriame path, faile library/urls:
