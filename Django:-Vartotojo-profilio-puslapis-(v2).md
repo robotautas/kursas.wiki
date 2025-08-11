@@ -1,5 +1,37 @@
 # Sukuriame Profilio puslapį
 
+Sukuriame formą vartotojo redagavimui faile forms.py:
+
+```python
+from django import forms
+from django.contrib.auth.models import User
+
+class UserChangeForm(forms.ModelForm):
+    class Meta:
+        model = User
+        fields = ['first_name', 'last_name', 'email']
+```
+Galima būtų jos neaprašinėti ir naudoti defaultinę UserCreationForm, bet tada formoje būtų rodomi tik vartotojo vardo ir slaptažodžio pakeitimo laukai (o mums reikia vardo, pavardės, el. pašto adreso).
+
+Aprašome redagavimo rodinį views.py faile:
+
+```python
+from django.views import generic
+from django.contrib.auth.mixins import LoginRequiredMixin
+from django.contrib.auth.models import User
+
+class ProfileUpdateView(LoginRequiredMixin, generic.UpdateView):
+    model = User
+    form_class = UserChangeForm
+    template_name = "profile.html"
+    success_url = reverse_lazy('profile')
+    context_object_name = "user"
+
+    def get_object(self, queryset=None):
+        return self.request.user
+```
+
+# Prie vartotojo pridedame papildomus laukus
 Padarysime, kad prie vartotojo leistų prisegti nuotrauką. Ši informacija bus atvaizduojama naujame profilio puslapyje.
 
 Papildome Django User modelį nuotraukos lauku models.py:
