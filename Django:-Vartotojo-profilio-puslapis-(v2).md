@@ -246,6 +246,11 @@ Tam, kad profilio redagavimo forma galėtų priimti nuotrauką, paredaguokite š
 ```html
             <form method="post" enctype="multipart/form-data">
 ```
+O tam, kad profilyje matytume ir priskirtą nuotrauką:
+
+```html
+    <img class="rounded-circle account-img" style="width: 300px" src="{{ user.photo.url }}">
+```
 
 Kad vartotojui nepriskyrus jokios nuotraukos, būtų rodoma numatytoji, į media katalogą įdėkite failą default.png (numatytąjį paveikslėlį)
 
