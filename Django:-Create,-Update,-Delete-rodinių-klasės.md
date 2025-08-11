@@ -129,10 +129,10 @@ class BookInstanceCreateView(LoginRequiredMixin, UserPassesTestMixin, generic.Cr
     template_name = "instance_form.html"
     form_class = InstanceCreateUpdateForm
     # fields = ['book', 'reader', 'due_back', 'status']
-    success_url = "/library/instances/"
+    success_url = reverse_lazy('instances')
 
     def test_func(self):
-        return self.request.user.profile.is_employee
+        return self.request.user.is_staff
 ```
 Beje, jei formoje nebūtų datos pasirinkimo, galėtume atskiros formos forms.py ir nekurti, o tiesiog nurodyti fields = parametrą views'e (dabar - užkomentauotas).
 
