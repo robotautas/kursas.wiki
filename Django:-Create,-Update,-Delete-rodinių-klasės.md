@@ -256,7 +256,7 @@ Sukuriame path, faile library/urls:
     path("instances/<int:pk>/delete", views.BookInstanceDeleteView.as_view(), name="instance_delete"),
 ```
 
-Sukuriame html, faile user_book_delete.html:
+Sukuriame failą instance_delete.html:
 ```html
 {% extends "base.html" %}
 {% block "title" %}Egzemplioriaus trynimas{% endblock %}
