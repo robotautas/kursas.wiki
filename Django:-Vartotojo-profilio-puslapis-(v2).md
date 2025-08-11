@@ -260,12 +260,8 @@ Profilio modelyje perrašome save metodą. Faile models.py:
 ```python
 from PIL import Image
 
-class Profile(models.Model):
-    user = models.OneToOneField(User, on_delete=models.CASCADE)
-    photo = models.ImageField(default="default.png", upload_to="profile_pics")
-
-    def __str__(self):
-        return f"{self.user.username} profilis"
+class CustomUser(AbstractUser):
+    photo = models.ImageField(default="profile_pics/default.png", upload_to="profile_pics")
 
     def save(self, *args, **kwargs):
         super().save(*args, **kwargs)
@@ -278,7 +274,6 @@ class Profile(models.Model):
         img = img.crop((left, top, right, bottom))
         img = img.resize((300, 300), Image.LANCZOS)
         img.save(self.photo.path)
-
 ``` 
 
 Dabar, prisegus naują failą profilyje, jis bus automatiškai sumažinamas iki 300x300 taškų.
