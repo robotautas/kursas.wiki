@@ -89,6 +89,21 @@ Sukuriame html. Jei objekto pavadinimas nenurodytas, jo laukus pasiekiame per ob
 {% endblock%}
 ```
 
+Dedame nuorodą į vieno knygos egzemplioriaus rodinį faile instances.html:
+```html
+{% extends "base.html" %}
+{% block "title" %}Knygų egzemplioriai{% endblock%}
+{% block "content" %}
+{% for instance in instances %}
+<a href="{% url 'instance' instance.pk %}">
+    <p>{{ instance.book }} - {{ instance.uuid }}
+        <span class="{% if instance.is_overdue %}text-danger{% endif %}">({{ instance.due_back }}, {{ instance.get_status_display }})</span>
+    </p>
+</a>
+{% endfor%}
+{% endblock%}
+```
+
 ## CreateView klasė
 Dabar padarysime, kad prisijungęs darbuotojas galėtų pridėti (sukurti) naują knygos egzempliorių:
 
