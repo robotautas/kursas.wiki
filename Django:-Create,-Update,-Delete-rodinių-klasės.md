@@ -2,7 +2,7 @@
 
 Šioje paskaitoje prisiminsime ListView, DetailView. Ir papildomai išmoksime kurti class-based view'sus CreateView, UpdateView, DeleteView.
 
-Jei vartotojo laukas is_staff = True, tai reiškia, kad jis gali prisijungti prie admin svetainės. Mūsų atveju, tai nurodys ir tai, kad šis vartotojas yra darbuotojas/administratorius. Prisijungęs (ne per admin) jis galės administruoti knygų egzempliorius: visus juos peržiūrėti. Taip pat kurti, redaguoti, trinti per svetainę egzempliorius.
+Vartotojo laukas is_staff = True reiškia, kad jis gali prisijungti prie admin svetainės. Mūsų atveju, tai nurodys ir tai, kad šis vartotojas yra darbuotojas/administratorius. Prisijungęs (ne per admin) jis galės administruoti knygų egzempliorius: visus juos peržiūrėti. Taip pat kurti, redaguoti, trinti per svetainę egzempliorius.
 
 ## ListView klasė
 
