@@ -91,6 +91,7 @@ from django.contrib.auth.models import AbstractUser
 class CustomUser(AbstractUser):
     photo = models.ImageField(default="profile_pics/default.png", upload_to="profile_pics")
 ```
+Įvykdome migracijas
 
 Paredaguojame vartotojo redagavimo formą forms.py:
 
