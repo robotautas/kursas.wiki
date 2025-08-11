@@ -252,7 +252,7 @@ O tam, kad profilyje matytume ir priskirtą nuotrauką:
     <img class="rounded-circle account-img" style="width: 300px" src="{{ user.photo.url }}">
 ```
 
-Kad vartotojui nepriskyrus jokios nuotraukos, būtų rodoma numatytoji, į media katalogą įdėkite failą default.png (numatytąjį paveikslėlį)
+Kad vartotojui nepriskyrus jokios nuotraukos, būtų rodoma numatytoji, į media/profile_pics katalogą įdėkite failą default.png (numatytąjį paveikslėlį)
 
 # Automatiškai sumažiname ir atvaizduojame nuotraukas:
 
