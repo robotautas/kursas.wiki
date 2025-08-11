@@ -194,6 +194,43 @@ class SignUpView(generic.CreateView):
     success_url = reverse_lazy("login")
 ```
 
+Taip pat teks pakoreguoti modelius, kurie turi ryšį su vartotoju models.py:
+```python
+class BookInstance(models.Model):
+    uuid = models.UUIDField(default=uuid.uuid4)
+    book = models.ForeignKey(to="Book", on_delete=models.SET_NULL, null=True, blank=True, related_name="instances")
+    due_back = models.DateField("Available On", null=True, blank=True)
+    reader = models.ForeignKey(to="library.CustomUser", verbose_name="Reader", on_delete=models.SET_NULL, null=True, blank=True)
+
+    LOAN_STATUS = (
+        ('d', 'Administered'),
+        ('t', 'Taken'),
+        ('a', 'Available'),
+        ('r', 'Reserved'),
+    )
+
+    status = models.CharField(max_length=1, choices=LOAN_STATUS, blank=True, default="d")
+
+    def is_overdue(self):
+        return self.due_back and timezone.now().date() > self.due_back
+
+    def __str__(self):
+        return str(self.uuid)
+
+
+class BookReview(models.Model):
+    book = models.ForeignKey(to="Book", verbose_name="Book", on_delete=models.SET_NULL, null=True, blank=True,
+                             related_name="reviews")
+    reviewer = models.ForeignKey(to="library.CustomUser", verbose_name="Reviewer", on_delete=models.SET_NULL, null=True, blank=True)
+    date_created = models.DateTimeField(verbose_name="Date Created", auto_now_add=True)
+    content = models.TextField(verbose_name="Content", max_length=2000)
+
+    class Meta:
+        verbose_name = "Book Review"
+        verbose_name_plural = 'Book Reviews'
+        ordering = ['-date_created']
+```
+
 Kad matytume naujo vartotojo rodinį admin puslapyje, reikės registruoti jį admin.py, :
 ```python
 from django.contrib.auth.admin import UserAdmin
