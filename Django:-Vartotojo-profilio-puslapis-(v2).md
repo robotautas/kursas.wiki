@@ -280,15 +280,20 @@ Dabar, prisegus naują failą profilyje, jis bus automatiškai sumažinamas iki 
 
 Dabar galime vartotojo nuotraukas atvaizduoti ir puslapiuose, kurie turi ryšį su vartotoju, pavyzdžiui faile book.html, prie kiekvieno komentaro:
 ```html
-<p><strong>Komentarai:</strong></p>
+<h2>Komentarai:</h2>
+<br/>
+{% if book.reviews.all %}
 {% for review in book.reviews.all %}
 <p>
-<img class="rounded-circle account-img" style="width: 30px" src="{{ review.reviewer.profile.photo.url }}">
-<strong>{{ review.reviewer }}</strong>, <em>{{ review.date_created }}</em>
-{{ review.content }}
+    <img class="rounded-circle account-img" style="width: 30px" src="{{ review.reviewer.photo.url }}">
+    <strong>{{ review.reviewer }}</strong>, <em>{{ review.date_created }}</em>
 </p>
+<p>{{ review.content }}</p>
 <hr>
 {% endfor %}
+{% else %}
+<p>Komentarų nėra</p>
+{% endif %}
 ```
 
  ## Užduotis
