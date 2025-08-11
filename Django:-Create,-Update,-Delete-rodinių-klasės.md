@@ -282,6 +282,53 @@ Sukuriame failą instance_delete.html:
 </div>
 ```
 
+Į templates galime įdėti papildomus šablonus, kurie bus rodomi esant 403, 404, 500 klaidoms. Pavyzdžiui, kai į rodinį bandys prisijungti vartotojas, kuris nepraėjo test_func() funkcijos:
+
+403.html
+```html
+{% extends "base.html" %}
+
+{% block "title" %}403 - Forbidden{% endblock %}
+
+{% block "content" %}
+<div class="container mt-5 text-center">
+  <h1 class="display-4 text-danger">403 - Forbidden</h1>
+  <p>You don't have permission to see this page.</p>
+  <a href="{% url 'index' %}" class="btn btn-primary">Login</a>
+</div>
+{% endblock %}
+```
+
+404.html
+```html
+{% extends "base.html" %}
+
+{% block "title" %}404 - Page Not Found{% endblock %}
+
+{% block "content" %}
+<div class="container mt-5 text-center">
+  <h1 class="display-4 text-danger">404 - Page Not Found</h1>
+  <p>The page you are looking for does not exist.</p>
+  <a href="{% url 'index' %}" class="btn btn-primary">Login</a>
+</div>
+{% endblock %}
+```
+
+500.html
+```html
+{% extends "base.html" %}
+
+{% block "title" %}500 - Server Error{% endblock %}
+
+{% block "content" %}
+<div class="container mt-5 text-center">
+  <h1 class="display-4 text-danger">500 - Server Error</h1>
+  <p>An unexpected server error occurred. Please try again later.</p>
+  <a href="{% url 'index' %}" class="btn btn-primary">Login</a>
+</div>
+{% endblock %}
+```
+
  ## Užduotis
 Tęsti kurti Django užduotį – [Autoservisas](https://github.com/robotautas/kursas/wiki/Django-u%C5%BEduotis:-Autoservisas):
 * Jei reikia, perdaryti vartotojo užsakymų puslapius į ListView ir DetailView klases.
