@@ -1,4 +1,4 @@
-# Sukuriame Profilio puslapį
+# Sukuriame vartotojo profilio puslapį
 
 Sukuriame formą vartotojo redagavimui faile forms.py:
 
