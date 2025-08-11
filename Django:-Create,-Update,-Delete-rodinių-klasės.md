@@ -108,6 +108,8 @@ Dabar padarysime, kad prisijungęs darbuotojas galėtų pridėti (sukurti) nauj�
 Iš pradžių sukuriame formą forms.py:
 
 ```python
+from .models import BookInstance
+
 class InstanceCreateUpdateForm(forms.ModelForm):
     class Meta:
         model = BookInstance
@@ -120,6 +122,8 @@ Taip pat svarbu, kad tiek modelio kūrimui, tiek redagavimui galima naudoti tą 
 
 Sukuriame naują view'są views.py:
 ```python
+from .forms import InstanceCreateUpdateForm
+
 class BookInstanceCreateView(LoginRequiredMixin, UserPassesTestMixin, generic.CreateView):
     model = BookInstance
     template_name = "instance_form.html"
