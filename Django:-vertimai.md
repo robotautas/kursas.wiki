@@ -37,15 +37,25 @@ Pakeičiame modulių laukų pavadinimus:
 from django.utils.translation import gettext_lazy as _
 
 class Book(models.Model):
-    """Modelis reprezentuoja knygą (bet ne specifinę knygos kopiją)"""
-    title = models.CharField(_('Title'), max_length=200)
-    author = models.ForeignKey('Author', on_delete=models.SET_NULL, null=True, related_name='books')
-    summary = models.TextField(_('Summary'), max_length=1000, help_text=_('Shot book summary'))
-    isbn = models.CharField('ISBN', max_length=13,
-                            help_text='13 Simbolių <a href="https://www.isbn-international.org/content/what-isbn">ISBN kodas</a>')
-    genre = models.ManyToManyField(Genre, help_text=_('Please choose genres'))
-    # genre = models.ForeignKey('Žanras', Genre)
-    cover = models.ImageField(_('Cover'), upload_to='covers', null=True)
+    title = models.CharField(verbose_name=_("Title"), max_length=200)
+    author = models.ForeignKey(to="Author", verbose_name=_("Author"), on_delete=models.SET_NULL, null=True, blank=True,
+                               related_name="books")
+    summary = models.TextField(verbose_name=_("Summary"), max_length=1000, help_text='Short Book Description')
+    isbn = models.CharField(verbose_name=_('ISBN'), max_length=13)
+    genre = models.ManyToManyField(to="Genre", verbose_name=_("Genres"))
+    cover = models.ImageField(verbose_name=_("Cover"), upload_to="Covers", null=True, blank=True)
+
+    def display_genre(self):
+        return ", ".join(genre.name for genre in self.genre.all())
+
+    display_genre.short_description = _("Genres")
+    
+    class Meta:
+        verbose_name = _('Book')
+        verbose_name_plural = _('Books')
+
+    def __str__(self):
+        return self.title)
 ```
 
 Išverčiame pranešimų žinutes:
