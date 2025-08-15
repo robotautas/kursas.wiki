@@ -139,7 +139,7 @@ LANGUAGES = (
 )
 ```
 
-Į library/urls.py pridedame:
+Į mysite/urls.py pridedame:
 ```python
     path('i18n/', include('django.conf.urls.i18n')),
 ```
