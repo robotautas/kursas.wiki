@@ -99,7 +99,7 @@ Paredaguojame vartotojo redagavimo formą forms.py:
 from django import forms
 from .models import CustomUser
 
-class UserChangeForm(forms.ModelForm):
+class CustomUserChangeForm(forms.ModelForm):
     class Meta:
         model = CustomUser
         fields = ['first_name', 'last_name', 'email', 'photo']
