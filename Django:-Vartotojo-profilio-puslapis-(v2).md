@@ -230,7 +230,7 @@ class BookReview(models.Model):
         verbose_name_plural = 'Book Reviews'
         ordering = ['-date_created']
 ```
-Nuo šio momento gali nepavykti įvykdyti migracijų, nes visi ryšiai į vartotoją dabar turi rodyti į naują vartotoją. Paprasčiausias sprendimas - iš naujo sukurti duomenų bazę (taip prarasime visus joje esančius duomenis). Tam reikės ištrinti patį duomenų bazės failą (db.sqlite3) ir failus, esančius kataloge library/migrations(išskyrus __init__.py failą!).
+Nuo šio momento gali nepavykti įvykdyti migracijų, nes visi ryšiai į vartotoją dabar turi rodyti į naują vartotoją. Paprasčiausias sprendimas - iš naujo sukurti duomenų bazę (taip prarasime visus joje esančius duomenis). Tam reikės ištrinti patį duomenų bazės failą (db.sqlite3) ir failus, esančius kataloge library/migrations(išskyrus __init__.py failą!). Taip pat pridėtus failus media kataloge.
 
 Dabar atliekame migracijas ir iš naujo įrašome (importuojame) duomenis į duomenų bazę.
 
