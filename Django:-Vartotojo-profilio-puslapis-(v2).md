@@ -244,11 +244,7 @@ from .models import CustomUser
 admin.site.register(CustomUser, UserAdmin)
 ```
 
-Tam, kad profilio redagavimo forma galėtų priimti nuotrauką, paredaguokite šią eilutę profile.html:
-```html
-            <form method="post" enctype="multipart/form-data">
-```
-O tam, kad profilyje matytume ir priskirtą nuotrauką:
+Tam, kad profilyje matytume ir priskirtą nuotrauką:
 
 ```html
     <img class="rounded-circle account-img" style="width: 300px" src="{{ user.photo.url }}">
