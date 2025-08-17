@@ -142,7 +142,7 @@ Taip pat profile.html:
             <p><strong>Last Name: </strong>{{ user.last_name }}</p>
             <p><strong>Email: </strong>{{ user.email }}</p>
             <h2 class="mb-4 text-center">Profile</h2>
-            <form method="post">
+            <form method="post" enctype="multipart/form-data">
                 {% csrf_token %}
                 {% load crispy_forms_tags %}
                 {{ form | crispy }}
@@ -153,6 +153,8 @@ Taip pat profile.html:
 </div>
 {% endblock %}
 ```
+Atkreipkite dėmesį, kad tam, kad forma priimtu nuotrauką, į form tag'ą reikia įrašyti enctype="multipart/form-data".
+
 
 Ir base.html:
 ```html
