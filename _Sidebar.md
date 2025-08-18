@@ -151,8 +151,8 @@
 * [+Django diegimas į serverį](https://github.com/robotautas/kursas/blob/master/Django/MDs10/django10.md)
 * [+Django diegimas į serverį 2](https://github.com/robotautas/kursas/wiki/Django-diegimas-%C4%AF-server%C4%AF-2)
 * [**Užduotis: Autoservisas**](https://github.com/robotautas/kursas/wiki/Django-u%C5%BEduotis:-Autoservisas)
-* [Pilnas Bibliotekos kodas](https://github.com/DonatasNoreika/todo_library_renew2_20250803.git)
-* [Pilnas Autoserviso kodas](https://github.com/DonatasNoreika/todo_autoservice_renew3_20250815.git)
+* [Pilnas Bibliotekos programos kodas](https://github.com/DonatasNoreika/todo_library_renew2_20250803.git)
+* [Pilnas Autoserviso programos kodas](https://github.com/DonatasNoreika/todo_autoservice_renew3_20250815.git)
 
 **Django REST**
 
