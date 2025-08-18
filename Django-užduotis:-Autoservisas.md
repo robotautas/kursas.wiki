@@ -9,5 +9,5 @@ Sukurti programą su Django framework'u, kuri leistų įvesti autoservisų infor
 DB struktūra:
 ![Autoserviso DB planas](https://github.com/robotautas/kursas/blob/master/autoserviso%20programos%20DB%20planas%203.png)
 
-[Atsakymas](https://github.com/DonatasNoreika/todo_autoservice_renew3_20250815.git)
+[Atsakymas (nežiūrėti ;))](https://github.com/DonatasNoreika/todo_autoservice_renew3_20250815.git)
 
