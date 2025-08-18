@@ -281,6 +281,7 @@ Sukuriame failą instance_delete.html:
     <a class="btn btn-danger btn-sm mt-1 mb-1" href="{% url 'instance_delete' instance.pk %}">Ištrinti</a>
 </div>
 ```
+## 403, 404, 500 klaidų šablonai
 
 Į templates galime įdėti papildomus šablonus, kurie bus rodomi esant 403, 404, 500 klaidoms. Pavyzdžiui, kai į rodinį bandys prisijungti vartotojas, kuris nepraėjo test_func() funkcijos:
 
