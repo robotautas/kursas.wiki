@@ -123,6 +123,7 @@ Taip pat svarbu, kad tiek modelio kūrimui, tiek redagavimui galima naudoti tą 
 Sukuriame naują view'są views.py:
 ```python
 from .forms import InstanceCreateUpdateForm
+from django.urls import reverse_lazy
 
 class BookInstanceCreateView(LoginRequiredMixin, UserPassesTestMixin, generic.CreateView):
     model = BookInstance
