@@ -295,7 +295,7 @@ Dabar galime vartotojo nuotraukas atvaizduoti ir puslapiuose, kurie turi ryšį 
 ```
 
 # ALTERNATYVA:
-Šioje paskaitoje pateiktus žingsnius galima išspręsti ir kitaip: sukūrus papildoma Profilio modelį, turintį OneToOne ryšį su vartotoju:
+Šioje paskaitoje pateiktus žingsnius galima išspręsti ir kitaip: sukūrus papildomą Profilio modelį, turintį OneToOne ryšį su vartotoju:
 https://github.com/robotautas/kursas/wiki/Django:-Vartotojo-profilio-puslapis
 
  ## Užduotis
