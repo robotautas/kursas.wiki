@@ -3,6 +3,8 @@
 Padarysime, kad prie vartotojo leistų prisegti nuotrauką. Ši informacija bus atvaizduojama naujame profilio puslapyje.
 
 Sukuriame naują modelį faile models.py:
+from django.contrib.auth.models import User
+
 ```python
 class Profile(models.Model):
     user = models.OneToOneField(User, on_delete=models.CASCADE)
