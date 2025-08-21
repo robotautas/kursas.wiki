@@ -294,6 +294,10 @@ Dabar galime vartotojo nuotraukas atvaizduoti ir puslapiuose, kurie turi ryšį 
 {% endif %}
 ```
 
+# ALTERNATYVA:
+Šioje paskaitoje pateiktus žingsnius galima išspręsti ir kitaip: sukūrus papildoma Profilio modelį, turintį OneToOne ryšį su vartotoju:
+https://github.com/robotautas/kursas/wiki/Django:-Vartotojo-profilio-puslapis
+
  ## Užduotis
 Tęsti kurti Django užduotį – [Autoservisas](https://github.com/robotautas/kursas/wiki/Django-u%C5%BEduotis:-Autoservisas):
 * Papildyti Django vartotojo modelį photo lauku (per Abstract User).
