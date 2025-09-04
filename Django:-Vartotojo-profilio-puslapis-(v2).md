@@ -241,7 +241,12 @@ Kad matytume naujo vartotojo rodinį admin puslapyje, reikės registruoti jį ad
 from django.contrib.auth.admin import UserAdmin
 from .models import CustomUser
 
-admin.site.register(CustomUser, UserAdmin)
+class CustomUserAdmin(UserAdmin):
+    fieldsets = UserAdmin.fieldsets + (
+        ('Additional Info', {'fields': ('photo',)}),
+    )
+
+admin.site.register(CustomUser, CustomUserAdmin)
 ```
 
 Tam, kad profilyje matytume ir priskirtą nuotrauką:
