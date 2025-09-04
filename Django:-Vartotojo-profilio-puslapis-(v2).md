@@ -19,6 +19,7 @@ Aprašome redagavimo rodinį views.py faile:
 from django.views import generic
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.contrib.auth.models import User
+from django.urls import reverse_lazy
 
 class ProfileUpdateView(LoginRequiredMixin, generic.UpdateView):
     model = User
