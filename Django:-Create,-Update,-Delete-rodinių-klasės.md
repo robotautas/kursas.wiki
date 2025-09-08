@@ -6,7 +6,7 @@ Vartotojo laukas is_staff = True reiškia, kad jis gali prisijungti prie admin s
 
 ## ListView klasė
 
-ListView jau žinome. Jį papildome įtraukdami paveldimą UserPassesMixin klasę. Ji į rodinį praleisti tik tuo atveju, jei vartotojas atitinka tam tikrus reikalavimus (tam skirtas test_func metodas, kurį reikia perrašyti, grąžina True):
+ListView jau žinome. Jį papildome įtraukdami paveldimą UserPassesTestMixin klasę. Ji į rodinį praleis tik tuo atveju, jei vartotojas atitinka tam tikrus reikalavimus (tam skirtas test_func metodas, kurį reikia perrašyti, grąžina True):
 
 ```python
 from django.views import generic
