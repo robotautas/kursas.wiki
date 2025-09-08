@@ -296,7 +296,7 @@ Sukuriame failą instance_delete.html:
 <div class="container mt-5 text-center">
   <h1 class="display-4 text-danger">403 - Forbidden</h1>
   <p>You don't have permission to see this page.</p>
-  <a href="{% url 'index' %}" class="btn btn-primary">Login</a>
+  <a href="{% url 'login' %}" class="btn btn-primary">Login</a>
 </div>
 {% endblock %}
 ```
@@ -311,7 +311,7 @@ Sukuriame failą instance_delete.html:
 <div class="container mt-5 text-center">
   <h1 class="display-4 text-danger">404 - Page Not Found</h1>
   <p>The page you are looking for does not exist.</p>
-  <a href="{% url 'index' %}" class="btn btn-primary">Login</a>
+  <a href="{% url 'login' %}" class="btn btn-primary">Login</a>
 </div>
 {% endblock %}
 ```
@@ -326,7 +326,7 @@ Sukuriame failą instance_delete.html:
 <div class="container mt-5 text-center">
   <h1 class="display-4 text-danger">500 - Server Error</h1>
   <p>An unexpected server error occurred. Please try again later.</p>
-  <a href="{% url 'index' %}" class="btn btn-primary">Login</a>
+  <a href="{% url 'login' %}" class="btn btn-primary">Login</a>
 </div>
 {% endblock %}
 ```
