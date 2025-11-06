@@ -269,15 +269,16 @@ class CustomUser(AbstractUser):
 
     def save(self, *args, **kwargs):
         super().save(*args, **kwargs)
-        img = Image.open(self.photo.path)
-        min_side = min(img.width, img.height)
-        left = (img.width - min_side) // 2
-        top = (img.height - min_side) // 2
-        right = left + min_side
-        bottom = top + min_side
-        img = img.crop((left, top, right, bottom))
-        img = img.resize((300, 300), Image.LANCZOS)
-        img.save(self.photo.path)
+        if self.photo:
+            img = Image.open(self.photo.path)
+            min_side = min(img.width, img.height)
+            left = (img.width - min_side) // 2
+            top = (img.height - min_side) // 2
+            right = left + min_side
+            bottom = top + min_side
+            img = img.crop((left, top, right, bottom))
+            img = img.resize((300, 300), Image.LANCZOS)
+            img.save(self.photo.path)
 ``` 
 
 Dabar, prisegus naują failą profilyje, jis bus automatiškai sumažinamas iki 300x300 taškų.
