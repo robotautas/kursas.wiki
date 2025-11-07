@@ -248,6 +248,7 @@ class ProfileUpdateForm(forms.ModelForm):
 Pakeičiame profilio rodinį taip, kad į puslapį būtų užkrautos abi anksčiau sukurtos formos, kartu su prieš tai buvusiais įrašais. Abi jas validavus, jos abi išsaugomos, pranešama apie sėkmingą atnaujinimą ir gražinama į tą patį puslapį. Taip pat tikrinama, ar naujas email nėra tuščias ar užimtas. Faile views.py:
 ```python
 from .forms import BookReviewForm, UserUpdateForm, ProfileUpdateForm
+from django.contrib import messages
 
 @login_required
 def profile(request):
