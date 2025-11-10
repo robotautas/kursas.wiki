@@ -309,7 +309,7 @@ https://github.com/robotautas/kursas/wiki/Django:-Vartotojo-profilio-puslapis
 Tęsti kurti Django užduotį – [Autoservisas](https://github.com/robotautas/kursas/wiki/Django-u%C5%BEduotis:-Autoservisas):
 * Papildyti Django vartotojo modelį photo lauku (per Abstract User).
 * Sukurti naują profilio puslapį, kuriame galima redaguoti vartotojo informaciją (el. paštą, vardą, pavardę), pakeisti nuotrauką.
-* Pakoreguoti registraciją, kad registruotu naują vartotoją (CustomUser).
+* Pakoreguoti registraciją, kad registruotų naują vartotoją (CustomUser).
 * Padaryti, kad prisegta profilio nuotrauka būtų automatiškai sumažinama iki norimo dydžio ir būtų kvadratinė (pagal dizainą).
 * Padaryti, kad vartotojo nuotrauka būtų matoma profilio puslapyje.
 * Padaryti, kad vartotojo nuotrauka būtų matoma prie kiekvieno užsakymo ir vartotojo komentarų.
