@@ -86,7 +86,7 @@ Papildome Django User modelį nuotraukos lauku models.py:
 from django.contrib.auth.models import AbstractUser
 
 class CustomUser(AbstractUser):
-    photo = models.ImageField(default="profile_pics/default.png", upload_to="profile_pics")
+    photo = models.ImageField(upload_to="profile_pics", null=True, blank=True)
 ```
 Įvykdome migracijas
 
