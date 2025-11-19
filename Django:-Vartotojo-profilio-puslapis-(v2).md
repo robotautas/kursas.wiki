@@ -293,6 +293,26 @@ class ProfileChangeForm(forms.ModelForm):
         fields = ['photo']
 ```
 
+Pakeičiame profilio rodinį taip, kad į puslapį būtų užkrautos abi anksčiau sukurtos formos, kartu su prieš tai buvusiais įrašais. Abi jas validavus, jos abi išsaugomos, pranešama apie sėkmingą atnaujinimą ir gražinama į tą patį puslapį. Faile views.py:
+```python
+from .forms import BookReviewForm, UserChangeForm, ProfileChangeForm
+from django.contrib.auth.decorators import login_required
+
+@login_required
+def profile(request):
+    u_form = UserChangeForm(request.POST or None, instance=request.user)
+    p_form = ProfileChangeForm(request.POST or None, request.FILES, instance=request.user.profile)
+    if u_form.is_valid() and p_form.is_valid():
+        u_form.save()
+        p_form.save()
+        return redirect("profile")
+
+    context = {
+        'u_form': u_form,
+        'p_form': p_form,
+    }
+    return render(request, template_name="profile.html", context=context)
+```
 
 https://github.com/robotautas/kursas/wiki/Django:-Vartotojo-profilio-puslapis
 
