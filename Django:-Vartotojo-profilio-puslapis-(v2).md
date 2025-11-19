@@ -256,6 +256,46 @@ Tam, kad profilyje matytume ir priskirtą nuotrauką:
 
 Kad vartotojui nepriskyrus jokios nuotraukos, būtų rodoma numatytoji, į media/profile_pics katalogą įdėkite failą default.png (numatytąjį paveikslėlį)
 
+# ALTERNATYVA:
+Šioje paskaitoje pateiktus žingsnius galima išspręsti ir kitaip: sukūrus papildomą Profilio modelį, turintį OneToOne ryšį su vartotoju:
+
+Sukuriame naują modelį faile models.py:
+```python
+from django.contrib.auth.models import User
+
+class Profile(models.Model):
+    user = models.OneToOneField(to=User, on_delete=models.CASCADE)
+    photo = models.ImageField(verbose_name="Nuotrauka", upload_to="profile_pics", null=True, blank=True)
+
+    def __str__(self):
+        return f"{self.user.username} profilis"
+```
+
+Susikuriame vartotojo ir profilio atnaujinimo formas faile library/forms.py:
+```python
+from .models import Profile
+from django import forms
+from django.contrib.auth.models import User
+
+class BookReviewForm(forms.ModelForm):
+    class Meta:
+        model = BookReview
+        fields = ['content']
+
+class UserChangeForm(forms.ModelForm):
+    class Meta:
+        model = User
+        fields = ['first_name', 'last_name', 'email']
+
+class ProfileChangeForm(forms.ModelForm):
+    class Meta:
+        model = Profile
+        fields = ['photo']
+```
+
+
+https://github.com/robotautas/kursas/wiki/Django:-Vartotojo-profilio-puslapis
+
 # Automatiškai sumažiname ir atvaizduojame nuotraukas:
 
 Profilio modelyje perrašome save metodą. Faile models.py:
@@ -298,10 +338,6 @@ Dabar galime vartotojo nuotraukas atvaizduoti ir puslapiuose, kurie turi ryšį 
 <p>Komentarų nėra</p>
 {% endif %}
 ```
-
-# ALTERNATYVA:
-Šioje paskaitoje pateiktus žingsnius galima išspręsti ir kitaip: sukūrus papildomą Profilio modelį, turintį OneToOne ryšį su vartotoju:
-https://github.com/robotautas/kursas/wiki/Django:-Vartotojo-profilio-puslapis
 
  ## Užduotis
 Tęsti kurti Django užduotį – [Autoservisas](https://github.com/robotautas/kursas/wiki/Django-u%C5%BEduotis:-Autoservisas):
