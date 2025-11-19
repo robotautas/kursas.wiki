@@ -244,14 +244,6 @@ class CustomUserAdmin(UserAdmin):
 admin.site.register(CustomUser, CustomUserAdmin)
 ```
 
-Tam, kad profilyje matytume ir priskirtą nuotrauką:
-
-```html
-    <img class="rounded-circle account-img" style="width: 300px" src="{{ user.photo.url }}">
-```
-
-Kad vartotojui nepriskyrus jokios nuotraukos, būtų rodoma numatytoji, į media/profile_pics katalogą įdėkite failą default.png (numatytąjį paveikslėlį)
-
 # ALTERNATYVA:
 Šioje paskaitoje pateiktus žingsnius galima išspręsti ir kitaip: sukūrus papildomą Profilio modelį, turintį OneToOne ryšį su vartotoju:
 
@@ -392,7 +384,19 @@ from . import views
     path("profile/", views.profile, name="profile"),
 ```
 
-Dabar galime vartotojo nuotraukas atvaizduoti ir puslapiuose, kurie turi ryšį su vartotoju, pavyzdžiui faile book.html, prie kiekvieno komentaro:
+Tam, kad profilyje matytume ir priskirtą nuotrauką:
+
+##Atvaizduojame prisegtą vartotojo nuotrauką (jei yra)
+
+Profilio puslapyje, profile.html:
+
+```html
+{% if user.profile.photo %}
+<img src="{{ user.profile.photo.url }}" class="rounded-circle">
+{% endif %}
+```
+
+Taip pat puslapiuose, kurie turi ryšį su vartotoju, pavyzdžiui faile book.html, prie kiekvieno komentaro:
 ```html
 {% for review in book.reviews.all %}
 <p>
