@@ -271,6 +271,54 @@ class Profile(models.Model):
         return f"{self.user.username} profilis"
 ```
 
+##Dabar padarysime, kad sukūrus vartotoją, būtų automatiškai sukurtas jo profilis.
+**Dėmesio:** Prieš vartotojo ir profilio susiejimą, per admin puslapį rankiniu būdu kiekvienam vartotojui priskirkite profilį. Jeigu turite daug profilių, galima automatizuoti per django shell'ą (python manage.py shell) leidžiant nesudėtingą skriptą:
+
+```bash
+>>> from django.contrib.auth.models import User
+>>> from library.models import Profile
+>>>
+>>> for user in User.objects.all():
+...     try:
+...         profile = Profile(user=user)
+...         profile.save()
+...     except:
+...         pass
+``` 
+
+Sukuriame failą library/signals.py:
+```python
+from django.db.models.signals import post_save  # signalas (būna įvairių)
+from django.contrib.auth.models import User     # siuntėjas
+from django.dispatch import receiver            # priėmėjas (dekoratorius)
+from .models import Profile
+
+# Sukūrus vartotoją automatiškai sukuriamas ir profilis.
+@receiver(post_save, sender=User) # jeigu išsaugojamas User objektas, inicijuojama f-ja po dekoratoriumi
+def create_profile(sender, instance, created, **kwargs): # instance yra ką tik sukurtas User objektas.
+    if created:
+        Profile.objects.create(user=instance)
+
+
+# Pakoregavus vartotoją, išsaugomas ir profilis
+@receiver(post_save, sender=User)
+def save_profile(sender, instance, **kwargs):
+    instance.profile.save()
+```
+
+Jei nėra, sukuriame failą library/apps.py:
+```python
+from django.apps import AppConfig
+
+class LibraryConfig(AppConfig):
+    name = 'library'
+
+    def ready(self):
+        from .signals import create_profile, save_profile
+```
+
+Susikuriame naują vartotoją per registracijos formą ir pasitikrinkite, ar automatiškai susikūrė jo profilis. Taip pat, ar profilio puslapyje matoma jo informacija (default nuotrauka).
+
 Susikuriame vartotojo ir profilio atnaujinimo formas faile library/forms.py:
 ```python
 from .models import Profile
@@ -314,7 +362,47 @@ def profile(request):
     return render(request, template_name="profile.html", context=context)
 ```
 
-https://github.com/robotautas/kursas/wiki/Django:-Vartotojo-profilio-puslapis
+Sukuriame/atnaujiname puslapį profile.html:
+```html
+{% extends "base.html" %}
+
+{% block "title" %}Profilis{% endblock %}
+
+{% block "content" %}
+{% if user.profile.photo %}
+<img src="{{ user.profile.photo.url }}" class="rounded-circle">
+{% endif %}
+<p>Vartotojas: {{ user.username }}</p>
+<p>Vardas: {{ user.first_name }}</p>
+<p>Pavardė: {{ user.last_name }}</p>
+<p>El. paštas: {{ user.email }}</p>
+
+<hr>
+<form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    {% load crispy_forms_tags %}
+    {{ u_form | crispy }}
+    {{ p_form | crispy }}
+    <button class="btn btn-secondary" type="submit">Saugoti</button>
+</form>
+{% endblock %}
+```
+
+Dabar galime vartotojo nuotraukas atvaizduoti ir puslapiuose, kurie turi ryšį su vartotoju, pavyzdžiui faile book.html, prie kiekvieno komentaro:
+```html
+{% for review in book.reviews.all %}
+<p>
+    {% if review.reviewer.profile.photo %}
+    <img src="{{ review.reviewer.profile.photo.url }}" class="rounded-circle" style="width: 30px">
+    {% endif %}
+    <b>{{ review.reviewer }}</b>, <em>{{ review.date_created }}</em>
+</p>
+<p>{{ review.content }}</p>
+<hr>
+{% empty %}
+<p>Nėra komentarų</p>
+{% endfor %}
+```
 
 # Automatiškai sumažiname ir atvaizduojame nuotraukas:
 
@@ -358,6 +446,10 @@ Dabar galime vartotojo nuotraukas atvaizduoti ir puslapiuose, kurie turi ryšį 
 <p>Komentarų nėra</p>
 {% endif %}
 ```
+
+Senoji šios paskaitos versija:
+https://github.com/robotautas/kursas/wiki/Django:-Vartotojo-profilio-puslapis
+
 
  ## Užduotis
 Tęsti kurti Django užduotį – [Autoservisas](https://github.com/robotautas/kursas/wiki/Django-u%C5%BEduotis:-Autoservisas):
