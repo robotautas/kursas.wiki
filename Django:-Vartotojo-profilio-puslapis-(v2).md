@@ -111,11 +111,9 @@ from .models import Task, CustomUser
 from .forms import CustomUserChangeForm
 
 class ProfileUpdateView(LoginRequiredMixin, generic.UpdateView):
-    model = CustomUser
     form_class = CustomUserChangeForm
     template_name = 'profile.html'
     success_url = reverse_lazy('profile')
-    context_object_name = "user"
 
     def get_object(self, queryset=None):
         return self.request.user
