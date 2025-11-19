@@ -386,7 +386,7 @@ from . import views
 
 Tam, kad profilyje matytume ir priskirtą nuotrauką:
 
-##Atvaizduojame prisegtą vartotojo nuotrauką (jei yra)
+## Atvaizduojame prisegtą vartotojo nuotrauką (jei yra)
 
 Profilio puslapyje, profile.html:
 
