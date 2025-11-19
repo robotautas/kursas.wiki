@@ -22,11 +22,9 @@ from django.contrib.auth.models import User
 from django.urls import reverse_lazy
 
 class ProfileUpdateView(LoginRequiredMixin, generic.UpdateView):
-    model = User
     form_class = UserChangeForm
     template_name = "profile.html"
     success_url = reverse_lazy('profile')
-    context_object_name = "user"
 
     def get_object(self, queryset=None):
         return self.request.user
