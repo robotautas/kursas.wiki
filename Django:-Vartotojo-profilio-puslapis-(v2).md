@@ -35,8 +35,6 @@ Pridedame kelią į library/urls.py:
 ```python
 from . import views
 
-...
-
     path('profile/', views.ProfileUpdateView.as_view(), name='profile'),
 ```
 
@@ -384,6 +382,14 @@ Sukuriame/atnaujiname puslapį profile.html:
     <button class="btn btn-secondary" type="submit">Saugoti</button>
 </form>
 {% endblock %}
+```
+
+Pakeičiame kelią library/urls.py:
+
+```python
+from . import views
+
+    path("profile/", views.profile, name="profile"),
 ```
 
 Dabar galime vartotojo nuotraukas atvaizduoti ir puslapiuose, kurie turi ryšį su vartotoju, pavyzdžiui faile book.html, prie kiekvieno komentaro:
