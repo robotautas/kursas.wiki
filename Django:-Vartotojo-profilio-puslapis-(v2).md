@@ -259,7 +259,7 @@ class Profile(models.Model):
         return f"{self.user.username} profilis"
 ```
 
-##Dabar padarysime, kad sukūrus vartotoją, būtų automatiškai sukurtas jo profilis.
+Dabar padarysime, kad sukūrus vartotoją, būtų automatiškai sukurtas jo profilis.
 **Dėmesio:** Prieš vartotojo ir profilio susiejimą, per admin puslapį rankiniu būdu kiekvienam vartotojui priskirkite profilį. Jeigu turite daug profilių, galima automatizuoti per django shell'ą (python manage.py shell) leidžiant nesudėtingą skriptą:
 
 ```bash
