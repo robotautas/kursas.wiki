@@ -433,23 +433,6 @@ class CustomUser(AbstractUser):
 
 Dabar, prisegus naują failą profilyje, jis bus automatiškai sumažinamas iki 300x300 taškų.
 
-Dabar galime vartotojo nuotraukas atvaizduoti ir puslapiuose, kurie turi ryšį su vartotoju, pavyzdžiui faile book.html, prie kiekvieno komentaro:
-```html
-<h2>Komentarai:</h2>
-<br/>
-{% if book.reviews.all %}
-{% for review in book.reviews.all %}
-<p>
-    <img class="rounded-circle account-img" style="width: 30px" src="{{ review.reviewer.photo.url }}">
-    <strong>{{ review.reviewer }}</strong>, <em>{{ review.date_created }}</em>
-</p>
-<p>{{ review.content }}</p>
-<hr>
-{% endfor %}
-{% else %}
-<p>Komentarų nėra</p>
-{% endif %}
-```
 
 Senoji šios paskaitos versija:
 https://github.com/robotautas/kursas/wiki/Django:-Vartotojo-profilio-puslapis
