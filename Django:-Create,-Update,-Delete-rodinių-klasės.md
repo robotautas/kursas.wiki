@@ -116,7 +116,7 @@ class InstanceCreateUpdateForm(forms.ModelForm):
         fields = ['book', 'reader', 'due_back', 'status']
         widgets = {'due_back': forms.DateInput(attrs={'type': 'date'})}
 ```
-Atkreipkite dėmesį, kaip nustatyta, kad kad formoje, įvedant datą, būtų matomas kalendorius (laikrodis), kad vartotojui būtų patogiau įvesti datą. Jei lauke norite nustatyti DateTime lauką, tai yra ir datą ir laiką, DateInput klasėje input_type reikšmę pakeiskite iš 'date' į "datetime-local".
+Atkreipkite dėmesį, kaip nustatyta, kad kad formoje, įvedant datą, būtų matomas kalendorius (laikrodis), kad vartotojui būtų patogiau įvesti datą. Jei lauke norite nustatyti DateTime lauką, tai yra ir datą ir laiką, DateInput klasėje type reikšmę pakeiskite iš 'date' į "datetime-local".
 
 Taip pat svarbu, kad tiek modelio kūrimui, tiek redagavimui galima naudoti tą pačią formą ir tą patį html šabloną.
 
