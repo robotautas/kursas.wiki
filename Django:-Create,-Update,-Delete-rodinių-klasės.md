@@ -29,8 +29,8 @@ Sukuriame path, faile library/urls:
 Sukuriame html, faile instances.html:
 ```html
 {% extends "base.html" %}
-{% block "title" %}Knygų egzemplioriai{% endblock%}
-{% block "content" %}
+{% block title %}Knygų egzemplioriai{% endblock%}
+{% block content %}
 {% for instance in instances %}
 <p>{{ instance.book }} - {{ instance.uuid }}
     <span class="{% if instance.is_overdue %}text-danger{% endif %}">({{ instance.due_back }}, {{ instance.get_status_display }})</span>
@@ -74,8 +74,8 @@ Sukuriame html. Jei objekto pavadinimas (context_object_name) nenurodytas, jo la
 
 ```html
 {% extends "base.html" %}
-{% block "title" %}Knygų egzempliorius{% endblock%}
-{% block "content" %}
+{% block title %}Knygų egzempliorius{% endblock%}
+{% block content %}
 <h1 class="display-5">Knyga "{{ instance.book.title }}"</h1>
 <p><strong>UUID: </strong>{{ instance.uuid }}</p>
 <p><strong>Skaitytojas: </strong>
@@ -90,8 +90,8 @@ Sukuriame html. Jei objekto pavadinimas (context_object_name) nenurodytas, jo la
 Dedame nuorodą į vieno knygos egzemplioriaus rodinį faile instances.html:
 ```html
 {% extends "base.html" %}
-{% block "title" %}Knygų egzemplioriai{% endblock%}
-{% block "content" %}
+{% block title %}Knygų egzemplioriai{% endblock%}
+{% block content %}
 {% for instance in instances %}
 <a href="{% url 'instance' instance.pk %}">
     <p>{{ instance.book }} - {{ instance.uuid }}
@@ -145,8 +145,8 @@ Sukuriame path, faile library/urls:
 Sukuriame html, faile instance_form.html:
 ```python
 {% extends "base.html" %}
-{% block "title" %}Egzemplioriaus kūrimas/redagavimas{% endblock%}
-{% block "content" %}
+{% block title %}Egzemplioriaus kūrimas/redagavimas{% endblock%}
+{% block content %}
 <div class="content-section">
     <form method="POST">
     {% csrf_token %}
@@ -256,8 +256,8 @@ Sukuriame path, faile library/urls:
 Sukuriame failą instance_delete.html:
 ```html
 {% extends "base.html" %}
-{% block "title" %}Egzemplioriaus trynimas{% endblock %}
-{% block "content" %}
+{% block title %}Egzemplioriaus trynimas{% endblock %}
+{% block content %}
 <div class="content-section">
     <form method="POST">
         {% csrf_token %}
@@ -290,9 +290,9 @@ Sukuriame failą instance_delete.html:
 ```html
 {% extends "base.html" %}
 
-{% block "title" %}403 - Forbidden{% endblock %}
+{% block title %}403 - Forbidden{% endblock %}
 
-{% block "content" %}
+{% block content %}
 <div class="container mt-5 text-center">
   <h1 class="display-4 text-danger">403 - Forbidden</h1>
   <p>You don't have permission to see this page.</p>
@@ -305,9 +305,9 @@ Sukuriame failą instance_delete.html:
 ```html
 {% extends "base.html" %}
 
-{% block "title" %}404 - Page Not Found{% endblock %}
+{% block title %}404 - Page Not Found{% endblock %}
 
-{% block "content" %}
+{% block content %}
 <div class="container mt-5 text-center">
   <h1 class="display-4 text-danger">404 - Page Not Found</h1>
   <p>The page you are looking for does not exist.</p>
@@ -320,9 +320,9 @@ Sukuriame failą instance_delete.html:
 ```html
 {% extends "base.html" %}
 
-{% block "title" %}500 - Server Error{% endblock %}
+{% block title %}500 - Server Error{% endblock %}
 
-{% block "content" %}
+{% block content %}
 <div class="container mt-5 text-center">
   <h1 class="display-4 text-danger">500 - Server Error</h1>
   <p>An unexpected server error occurred. Please try again later.</p>
