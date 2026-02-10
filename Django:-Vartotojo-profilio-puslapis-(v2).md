@@ -355,9 +355,9 @@ Sukuriame/atnaujiname puslapį profile.html:
 ```html
 {% extends "base.html" %}
 
-{% block "title" %}Profilis{% endblock %}
+{% block title %}Profilis{% endblock %}
 
-{% block "content" %}
+{% block content %}
 {% if user.profile.photo %}
 <img src="{{ user.profile.photo.url }}" class="rounded-circle">
 {% endif %}
