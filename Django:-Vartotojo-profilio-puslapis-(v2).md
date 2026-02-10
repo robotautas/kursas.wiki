@@ -44,9 +44,9 @@ Sukuriame profilio redagavimo šabloną profile.html:
 ```html
 {% extends "base.html" %}
 
-{% block "title" %}Profile{% endblock %}
+{% block title %}Profile{% endblock %}
 
-{% block "content" %}
+{% block content %}
 <div class="container mt-5">
     <div class="row justify-content-center">
         <div class="col-md">
