@@ -420,7 +420,7 @@ Profilio modelyje perrašome save metodą. Faile models.py:
 from PIL import Image
 
 class CustomUser(AbstractUser):
-    photo = models.ImageField(default="profile_pics/default.png", upload_to="profile_pics")
+    photo = models.ImageField(upload_to="profile_pics", null=True, blank=True)
 
     def save(self, *args, **kwargs):
         super().save(*args, **kwargs)
