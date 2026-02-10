@@ -392,8 +392,8 @@ Tam, kad profilyje matytume ir priskirtą nuotrauką:
 Profilio puslapyje, profile.html:
 
 ```html
-{% if user.profile.photo %}
-<img src="{{ user.profile.photo.url }}" class="rounded-circle">
+{% if user.photo %}
+<img src="{{ user.photo.url }}" class="rounded-circle">
 {% endif %}
 ```
 
@@ -401,8 +401,8 @@ Taip pat puslapiuose, kurie turi ryšį su vartotoju, pavyzdžiui faile book.htm
 ```html
 {% for review in book.reviews.all %}
 <p>
-    {% if review.reviewer.profile.photo %}
-    <img src="{{ review.reviewer.profile.photo.url }}" class="rounded-circle" style="width: 30px">
+    {% if review.reviewer.photo %}
+    <img src="{{ review.reviewer.photo.url }}" class="rounded-circle" style="width: 30px">
     {% endif %}
     <b>{{ review.reviewer }}</b>, <em>{{ review.date_created }}</em>
 </p>
