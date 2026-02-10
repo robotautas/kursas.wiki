@@ -20,6 +20,7 @@ from django.views import generic
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.contrib.auth.models import User
 from django.urls import reverse_lazy
+from .forms import UserChangeForm
 
 class ProfileUpdateView(LoginRequiredMixin, generic.UpdateView):
     form_class = UserChangeForm
