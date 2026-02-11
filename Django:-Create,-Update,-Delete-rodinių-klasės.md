@@ -74,17 +74,23 @@ Sukuriame html. Jei objekto pavadinimas (context_object_name) nenurodytas, jo la
 
 ```html
 {% extends "base.html" %}
-{% block title %}Knygų egzempliorius{% endblock%}
+
+{% block title %}Knygos egzempliorius{% endblock %}
+
 {% block content %}
-<h1 class="display-5">Knyga "{{ instance.book.title }}"</h1>
-<p><strong>UUID: </strong>{{ instance.uuid }}</p>
-<p><strong>Skaitytojas: </strong>
-    <img class="rounded-circle account-img" style="width: 30px" src="{{ instance.reader.profile.photo.url }}">
-    {{ instance.reader }}
+<h1>{{ instance.book.title }}</h1>
+<p>UUID: {{ instance.uuid }}</p>
+{% if instance.reader %}
+<p>Skaitytojas:
+    {% if instance.reader.photo %}
+    <img class="rounded-circle" style="width: 30px" src="{{ instance.reader.photo.url }}">
+    {% endif %}
+    {{ instance.reader.username }}
 </p>
-<p><strong>Bus prieinama: </strong><span class="{% if instance.is_overdue %}text-danger{% endif %}">{{ instance.due_back }}</span></p>
-<p><strong>Būsena: </strong>{{ instance.get_status_display }}</p>
-{% endblock%}
+{% endif %}
+<p>Bus prieinama: <span class="{% if instance.is_overdue %}text-danger{% endif %}">{{ instance.due_back }}</span></p>
+<p>Būsena: {{ instance.get_status_display }}</p>
+{% endblock %}
 ```
 
 Dedame nuorodą į vieno knygos egzemplioriaus rodinį faile instances.html:
