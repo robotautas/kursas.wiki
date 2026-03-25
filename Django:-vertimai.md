@@ -191,5 +191,3 @@ Tęsti kurti Django užduotį – [Autoservisas](https://github.com/robotautas/k
 * Visus užrašus, kintamuosius (kiek įmanoma) aprašyti anglų kalba.
 * Padaryti vertimus, kad perjungus iš anglų kalbos į lietuvių, automatiškai išsiverstų visi užrašai.
 * Padaryti mygtukus (arba pasirinkimą), kuris leistų pasirinkti puslapio kalbą.
-
-[Atsakymas](https://github.com/DonatasNoreika/autoservisas)
