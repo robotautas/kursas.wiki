@@ -451,6 +451,3 @@ Tęsti kurti Django užduotį – [Autoservisas](https://github.com/robotautas/k
 * Padaryti, kad prisegta profilio nuotrauka būtų automatiškai sumažinama iki norimo dydžio ir būtų kvadratinė (pagal dizainą).
 * Padaryti, kad vartotojo nuotrauka būtų matoma profilio puslapyje.
 * Padaryti, kad vartotojo nuotrauka būtų matoma prie kiekvieno užsakymo ir vartotojo komentarų.
-
-
-[Atsakymas](https://github.com/DonatasNoreika/autoservisas)
