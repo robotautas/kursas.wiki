@@ -347,6 +347,3 @@ Tęsti kurti Django užduotį – [Autoservisas](https://github.com/robotautas/k
 
  ## Papildoma užduotis
 * Padaryti, kad vartotojas galėtų savo užsakyme įvesti eilutes (pasirinktas paslaugas ir kiekius). Papildomai - padaryti, kad šias eilutes galima būtų redaguoti/ištrinti.
-
-
-[Atsakymas](https://github.com/DonatasNoreika/autoservisas)
