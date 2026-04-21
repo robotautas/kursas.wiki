@@ -114,6 +114,7 @@ Dabar padarysime, kad prisijungęs darbuotojas galėtų pridėti (sukurti) nauj�
 Iš pradžių sukuriame formą forms.py:
 
 ```python
+from django import forms
 from .models import BookInstance
 
 class InstanceCreateUpdateForm(forms.ModelForm):
