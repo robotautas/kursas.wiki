@@ -63,7 +63,23 @@ for line in text.splitlines():
     print(f'{seq}.\nEvent: {res.group(1)}\nDate: {res.group(2)}\n')
     seq += 1
 ```
+
 #4
+```python
+import re
+
+def cenzura(tekstas, *keiksmai):
+    for keiksmas in keiksmai:
+        pattern = re.compile(r"(\w)(\w+)(\w)")
+        pakeistas = pattern.sub(fr"\g<1>{(len(keiksmas) - 2) * "*"}\g<3>", keiksmas)
+        tekstas = tekstas.replace(keiksmas, pakeistas)
+    return tekstas
+
+
+print(cenzura('baisūs žodžiai, tokie kaip kvaraba, žaltys..', 'kvaraba', 'žaltys'))
+```
+
+alternatyva:
 ```python
 def censorhip(text, *args):
     pattern = re.compile(r'([a-ząčęėįšųūž])([a-ząčęėįšųūž]+)([a-ząčęėįšųūž])')
