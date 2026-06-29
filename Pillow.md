@@ -139,7 +139,7 @@ SHARPEN. Apie filtrus daugiau informacijos rasite [čia](https://pillow.readthed
 
 ![](https://github.com/robotautas/kursas/blob/master/PIL/MDs/blur.png)
 
-## .getdata()
+## .get_flattened_data()
 
 sukuria objektą, kuriame saugomos visos pikselių reikšmės:
 
@@ -147,7 +147,7 @@ sukuria objektą, kuriame saugomos visos pikselių reikšmės:
 from PIL import Image, ImageFilter
 
 dog = Image.open('dog.jpg')
-data = dog.getdata()
+data = dog.get_flattened_data()
 
 for i in range(5):
     print(data[i])
