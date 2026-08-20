@@ -264,9 +264,6 @@ Dabar padarysime, kad sukūrus vartotoją, būtų automatiškai sukurtas jo prof
 **Dėmesio:** Prieš vartotojo ir profilio susiejimą, per admin puslapį rankiniu būdu kiekvienam vartotojui priskirkite profilį. Jeigu turite daug profilių, galima automatizuoti per django shell'ą (python manage.py shell) leidžiant nesudėtingą skriptą:
 
 ```bash
->>> from django.contrib.auth.models import User
->>> from library.models import Profile
->>>
 >>> for user in User.objects.all():
 ...     try:
 ...         profile = Profile(user=user)
