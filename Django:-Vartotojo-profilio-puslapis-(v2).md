@@ -329,6 +329,7 @@ class ProfileChangeForm(forms.ModelForm):
 
 Pakeičiame profilio rodinį taip, kad į puslapį būtų užkrautos abi anksčiau sukurtos formos, kartu su prieš tai buvusiais įrašais. Abi jas validavus, jos abi išsaugomos, pranešama apie sėkmingą atnaujinimą ir gražinama į tą patį puslapį. Faile views.py:
 ```python
+from django.shortcuts import render, reverse, redirect
 from .forms import BookReviewForm, UserChangeForm, ProfileChangeForm
 from django.contrib.auth.decorators import login_required
 
